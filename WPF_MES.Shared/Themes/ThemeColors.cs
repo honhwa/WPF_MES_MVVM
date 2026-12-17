@@ -12,6 +12,9 @@ public sealed class ThemePalette : INotifyPropertyChanged
     {
         nameof(PrimaryColor), nameof(PrimaryHoverColor), nameof(PrimaryGradientMidColor),
         nameof(DangerColor), nameof(DangerHoverColor),
+        nameof(DangerBgColor), nameof(DangerFgColor),
+        nameof(WarningBgColor), nameof(WarningFgColor),
+        nameof(SuccessBgColor), nameof(SuccessFgColor),
         nameof(InfoHeaderColor), nameof(TableHeaderColor), nameof(SuccessHeaderColor), nameof(SuccessTextColor),
         nameof(PageBackgroundColor), nameof(CardBackgroundColor), nameof(CardBorderColor),
         nameof(GridLineColor), nameof(SecondaryBgColor), nameof(SecondaryHoverColor),
@@ -21,7 +24,7 @@ public sealed class ThemePalette : INotifyPropertyChanged
         nameof(RowOddColor), nameof(RowEvenColor), nameof(RowHoverColor), nameof(RowSelectedColor),
         nameof(ValueRedColor), nameof(RowNgColor),
         nameof(DarkPanelColor), nameof(DarkPanelDeepColor),
-        nameof(FavoriteStarColor), nameof(OnPrimaryColor), nameof(ShadowColor),
+        nameof(FavoriteStarColor), nameof(OnPrimaryColor), nameof(ShadowColor), nameof(OverlayColor),
         nameof(SidebarGroupColor), nameof(SidebarGroupHoverColor),
         nameof(SidebarItemColor), nameof(SidebarItemHoverColor),
         nameof(SidebarTextColor), nameof(SidebarTextSubColor), nameof(SidebarTextHintColor),
@@ -54,6 +57,12 @@ public sealed class ThemePalette : INotifyPropertyChanged
     public Color PrimaryHoverColor => UseDark ? C("#83AECF") : C("#4FA8E0");
     public Color DangerColor => UseDark ? C("#C57979") : C("#E53935");
     public Color DangerHoverColor => UseDark ? C("#D08A8A") : C("#C62828");
+    public Color DangerBgColor => UseDark ? C("#4A1D1D") : C("#FDECEC");
+    public Color DangerFgColor => UseDark ? C("#FCA5A5") : C("#C83232");
+    public Color WarningBgColor => UseDark ? C("#4A3608") : C("#FFF3CD");
+    public Color WarningFgColor => UseDark ? C("#FBBF24") : C("#8A5A00");
+    public Color SuccessBgColor => UseDark ? C("#064E3B") : C("#E8F5E9");
+    public Color SuccessFgColor => UseDark ? C("#6EE7B7") : C("#2E7D32");
     public Color InfoHeaderColor => UseDark ? C("#1E293B") : C("#EFF6FF");
     public Color TableHeaderColor => UseDark ? C("#25364A") : C("#DBEAFE");
     public Color SuccessHeaderColor => UseDark ? C("#064E3B") : C("#ECFDF5");
@@ -82,6 +91,7 @@ public sealed class ThemePalette : INotifyPropertyChanged
     public Color FavoriteStarColor => UseDark ? C("#FBBF24") : C("#F59E0B");
     public Color OnPrimaryColor => UseDark ? C("#0B1120") : C("#FFFFFF");
     public Color ShadowColor => UseDark ? C("#000000") : C("#0F172A");
+    public Color OverlayColor => C("#88000000");
 
     // ===== 侧栏：随主题切换 =====
     public Color SidebarGroupColor => UseDark ? C("#1E293B") : C("#C3D8F0");

@@ -1,0 +1,50 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>WPF_MES.Feature.KanbanManager</AssemblyName>
+    <RootNamespace>KanbanManager.Feature</RootNamespace>
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\WPF_MES.Contracts\WPF_MES.Contracts.csproj" />
+    <ProjectReference Include="..\..\WPF_MES.Shared\WPF_MES.Shared.csproj" />
+    <ProjectReference Include="..\KanbanManager.Core\KanbanManager.Core.csproj" />
+  </ItemGroup>
+
+  <!-- 插件清单 DLL 放 Features 顶层，私有依赖放 Features/KanbanManager/ -->
+  <Target Name="CopyToHostFeatures" AfterTargets="Build">
+    <PropertyGroup>
+      <HostFeaturesDir>$(MSBuildThisFileDirectory)..\..\WPF_MES_MVVM\bin\$(Configuration)\$(TargetFramework)\Features\</HostFeaturesDir>
+      <HostPayloadDir>$(HostFeaturesDir)KanbanManager\</HostPayloadDir>
+    </PropertyGroup>
+
+    <MakeDir Directories="$(HostFeaturesDir);$(HostPayloadDir)" />
+
+    <ItemGroup>
+      <FeatureSelf Include="$(TargetDir)$(AssemblyName).dll" />
+      <FeatureSelf Include="$(TargetDir)$(AssemblyName).pdb" />
+
+      <FeaturePayload Include="$(TargetDir)*.dll" />
+      <FeaturePayload Remove="$(TargetDir)$(AssemblyName).dll;$(TargetDir)KanbanManager.Core.dll;$(TargetDir)WPF_MES.Contracts.dll;$(TargetDir)WPF_MES.Shared.dll;$(TargetDir)WPF_MES_MVVM.dll;$(TargetDir)CommunityToolkit.Mvvm.dll;$(TargetDir)Oracle.ManagedDataAccess.dll;$(TargetDir)System.DirectoryServices.Protocols.dll" />
+      <FeaturePayload Include="$(TargetDir)*.pdb" />
+      <FeaturePayload Remove="$(TargetDir)$(AssemblyName).pdb;$(TargetDir)KanbanManager.Core.pdb;$(TargetDir)WPF_MES.Contracts.pdb;$(TargetDir)WPF_MES.Shared.pdb;$(TargetDir)WPF_MES_MVVM.pdb;$(TargetDir)CommunityToolkit.Mvvm.pdb" />
+
+      <FeatureCore Include="$(TargetDir)KanbanManager.Core.dll" />
+      <FeatureCore Include="$(TargetDir)KanbanManager.Core.pdb" />
+    </ItemGroup>
+
+    <Delete Files="$(HostPayloadDir)Oracle.ManagedDataAccess.dll;$(HostPayloadDir)System.DirectoryServices.Protocols.dll;$(HostPayloadDir)WPF_MES.Contracts.dll;$(HostPayloadDir)WPF_MES.Shared.dll;$(HostPayloadDir)WPF_MES_MVVM.dll;$(HostPayloadDir)CommunityToolkit.Mvvm.dll" ContinueOnError="WarnAndContinue" />
+
+    <Copy SourceFiles="@(FeatureSelf)" DestinationFolder="$(HostFeaturesDir)" SkipUnchangedFiles="true" ContinueOnError="WarnAndContinue" />
+    <Copy SourceFiles="@(FeatureCore)" DestinationFolder="$(HostPayloadDir)" SkipUnchangedFiles="true" ContinueOnError="WarnAndContinue" />
+    <Copy SourceFiles="@(FeaturePayload)" DestinationFolder="$(HostPayloadDir)" SkipUnchangedFiles="true" ContinueOnError="WarnAndContinue" />
+  </Target>
+
+  <Import Project="..\..\build\SharedRuntime.targets" />
+
+</Project>

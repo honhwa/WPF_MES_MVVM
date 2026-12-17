@@ -32,15 +32,15 @@
 
         <!-- ===== 顶部标题 ===== -->
         <Border Grid.Row="0" Background="{StaticResource PrimaryBrush}" Padding="14,10">
-            <TextBlock Text="工单维护" FontSize="16" FontWeight="Bold" Foreground="White"/>
+            <TextBlock Text="工单维护" FontSize="16" FontWeight="Bold" Foreground="{StaticResource OnPrimaryBrush}"/>
         </Border>
 
         <!-- ===== 查询栏 ===== -->
         <Border Grid.Row="1"
                 Background="{StaticResource CardBackgroundBrush}"
                 BorderBrush="{StaticResource CardBorderBrush}"
-                BorderThickness="0,0,0,1"
-                Padding="14,10">
+                BorderThickness="{StaticResource CardBorderThickness}"
+                Padding="14,10" Effect="{StaticResource SoftShadow}">
             <StackPanel Orientation="Horizontal">
                 <TextBlock Text="工单状态"
                    VerticalAlignment="Center"
@@ -97,7 +97,7 @@
                     Background="{StaticResource CardBackgroundBrush}"
                     BorderBrush="{StaticResource CardBorderBrush}"
                     BorderThickness="{StaticResource CardBorderThickness}"
-                    CornerRadius="{StaticResource CardCornerRadius}">
+                    CornerRadius="{StaticResource CardCornerRadius}" Effect="{StaticResource SoftShadow}">
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
@@ -114,14 +114,14 @@
                         <TextBox Text="{Binding WorkOrderNo}" IsReadOnly="True"
                                  Height="28" MinWidth="0" Padding="8,0"
                                  VerticalContentAlignment="Center"
-                                 Background="#F5F5F5"
+                                 Background="{StaticResource SecondaryBgBrush}"
                                  Margin="0,0,0,12"/>
 
                         <TextBlock Text="料号" Style="{StaticResource FormLabel}"/>
                         <TextBox Text="{Binding PartNo}" IsReadOnly="True"
                                  Height="28" MinWidth="0" Padding="8,0"
                                  VerticalContentAlignment="Center"
-                                 Background="#F5F5F5"
+                                 Background="{StaticResource SecondaryBgBrush}"
                                  Margin="0,0,0,12"/>
 
                         <TextBlock Text="状态" Style="{StaticResource FormLabel}"/>
@@ -134,7 +134,7 @@
                         <TextBox Text="{Binding RouteName}" IsReadOnly="True"
                                  Height="28" MinWidth="0" Padding="8,0"
                                  VerticalContentAlignment="Center"
-                                 Background="#F5F5F5"
+                                 Background="{StaticResource SecondaryBgBrush}"
                                  Margin="0,0,0,12"/>
 
                         <TextBlock Text="起始流程" Style="{StaticResource FormLabel}"/>
@@ -177,7 +177,7 @@
                     Background="{StaticResource CardBackgroundBrush}"
                     BorderBrush="{StaticResource CardBorderBrush}"
                     BorderThickness="{StaticResource CardBorderThickness}"
-                    CornerRadius="{StaticResource CardCornerRadius}">
+                    CornerRadius="{StaticResource CardCornerRadius}" Effect="{StaticResource SoftShadow}">
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>

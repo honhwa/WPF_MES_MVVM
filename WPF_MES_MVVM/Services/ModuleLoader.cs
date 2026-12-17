@@ -14,6 +14,7 @@ public class ModuleLoader
     public ModuleLoader()
     {
         _moduleDir = Path.Combine(AppContext.BaseDirectory, "Modules");
+        SharedRuntime.Register();
     }
 
     /// <summary>

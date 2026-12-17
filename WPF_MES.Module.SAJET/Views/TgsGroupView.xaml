@@ -37,7 +37,7 @@
                 Padding="14,10">
             <TextBlock Text="TGS 行为组管理"
                        FontSize="16" FontWeight="Bold"
-                       Foreground="White"/>
+                       Foreground="{StaticResource OnPrimaryBrush}"/>
         </Border>
 
         <!-- ===== 主体 ===== -->
@@ -55,7 +55,7 @@
                     Background="{StaticResource CardBackgroundBrush}"
                     BorderBrush="{StaticResource CardBorderBrush}"
                     BorderThickness="{StaticResource CardBorderThickness}"
-                    CornerRadius="{StaticResource CardCornerRadius}">
+                    CornerRadius="{StaticResource CardCornerRadius}" Effect="{StaticResource SoftShadow}">
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
@@ -105,8 +105,8 @@
 
                         <!-- 当前组信息 -->
                         <Border Grid.Row="0"
-                                Background="#F0F7FF"
-                                BorderBrush="#B8D8F0"
+                                Background="{StaticResource InfoHeaderBrush}"
+                                BorderBrush="{StaticResource SecondaryBorderBrush}"
                                 BorderThickness="0,0,0,1"
                                 Padding="10,8">
                             <Grid>
@@ -161,7 +161,7 @@
                     Background="{StaticResource CardBackgroundBrush}"
                     BorderBrush="{StaticResource CardBorderBrush}"
                     BorderThickness="{StaticResource CardBorderThickness}"
-                    CornerRadius="{StaticResource CardCornerRadius}">
+                    CornerRadius="{StaticResource CardCornerRadius}" Effect="{StaticResource SoftShadow}">
                 <TabControl Background="Transparent"
                             BorderThickness="0"
                             Padding="0"
@@ -211,7 +211,7 @@
 
                             <!-- 源码显示：包裹 Border 让背景和边框更柔和 -->
                             <Border Grid.Row="1"
-                                    Background="#FAFBFC"
+                                    Background="{StaticResource PageBackgroundBrush}"
                                     BorderBrush="{StaticResource CardBorderBrush}"
                                     BorderThickness="{StaticResource CardBorderThickness}"
                                     CornerRadius="{StaticResource CardCornerRadius}">
@@ -238,7 +238,7 @@
 
                             <!-- 工具条 -->
                             <Border Grid.Row="0"
-                                    Background="#F7F9FB"
+                                    Background="{StaticResource SecondaryBgBrush}"
                                     BorderBrush="{StaticResource CardBorderBrush}"
                                     BorderThickness="{StaticResource CardBorderThickness}"
                                     CornerRadius="{StaticResource CardCornerRadius}"
@@ -321,7 +321,7 @@
                                                         <TextBox Grid.Column="1"
                                                                  Text="{Binding Value}"
                                                                  IsReadOnly="True"
-                                                                 Background="#F5F5F5"
+                                                                 Background="{StaticResource SecondaryBgBrush}"
                                                                  Height="26"
                                                                  MinWidth="0"
                                                                  VerticalContentAlignment="Center"

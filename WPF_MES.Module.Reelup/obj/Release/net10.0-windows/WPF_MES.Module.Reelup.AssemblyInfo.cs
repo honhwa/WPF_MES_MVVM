@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("WPF_MES.Module.Reelup")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+3bf52abb821e4cccd3dd55c524dddb8ab0a5b39f")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+eb3b27e0e92bd377dee3bdb9106413c10a327af6")]
 [assembly: System.Reflection.AssemblyProductAttribute("WPF_MES.Module.Reelup")]
 [assembly: System.Reflection.AssemblyTitleAttribute("WPF_MES.Module.Reelup")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

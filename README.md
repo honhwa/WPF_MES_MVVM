@@ -111,3 +111,19 @@
 3. 还原项目依赖。
 4. 根据实际环境配置服务器 IP 等连接信息。
 5. 编译并启动项目。
+
+### 运行目录结构
+
+```text
+WPF_MES_MVVM.exe
+WPF_MES_MVVM.dll / .deps.json / .runtimeconfig.json
+WPF_MES.Contracts.dll
+WPF_MES.Shared.dll
+SharedRuntime\   多个模块/插件共用的第三方 DLL（目前含 Oracle 驱动）
+Modules\         完整模块 DLL
+Features\        功能插件清单 DLL 与其私有依赖子目录（CodeMaker、看板管理等）
+config\          配置文件
+Logs\            运行日志
+```
+
+`SharedRuntime/` 由 `build/SharedRuntime.targets` 统一管理；新增共享库时改这一个文件，不要在模块或插件里重复复制。

@@ -97,8 +97,8 @@ if ([string]::IsNullOrWhiteSpace($Project)) {
         Where-Object { $_.Name -ne 'login.json' -and $_.Name -ne 'settings.json' } |
         ForEach-Object { Copy-Item -LiteralPath $_.FullName -Destination $StageDir -Force }
 
-    # 插件与模块目录整体复制
-    foreach ($dir in @('Modules', 'Features')) {
+    # 共享依赖、插件与模块目录整体复制
+    foreach ($dir in @('SharedRuntime', 'Modules', 'Features')) {
         $src = Join-Path $HostBin $dir
         if (Test-Path -LiteralPath $src) {
             Copy-Item -LiteralPath $src -Destination $StageDir -Recurse -Force
@@ -154,7 +154,7 @@ else {
     switch -Wildcard ($target.BaseName) {
         'WPF_MES.Module.*' {
             Copy-FilesToStage $td 'Modules' @("$($target.BaseName).dll", "$($target.BaseName).pdb", "$($target.BaseName).version")
-            Copy-FilesToStage $td 'Modules' @('Oracle.ManagedDataAccess.dll', 'System.DirectoryServices.Protocols.dll')
+            Copy-FilesToStage $td 'SharedRuntime' @('Oracle.ManagedDataAccess.dll', 'System.DirectoryServices.Protocols.dll')
         }
         'WPF_MES_MVVM' {
             Copy-FilesToStage $td '.' @('WPF_MES_MVVM.exe', 'WPF_MES_MVVM.dll', 'WPF_MES_MVVM.pdb', 'WPF_MES_MVVM.deps.json', 'WPF_MES_MVVM.runtimeconfig.json')
@@ -164,10 +164,19 @@ else {
         'WPF_MES.Shared' { Copy-FilesToStage $td '.' @('WPF_MES.Shared.dll', 'WPF_MES.Shared.pdb') }
         'CodeMaker.Feature' {
             Copy-FilesToStage $td 'Features' @('WPF_MES.Feature.CodeMaker.dll', 'WPF_MES.Feature.CodeMaker.pdb')
-            Copy-FilesToStage $td 'Features\CodeMaker' @('*.dll', '*.pdb') @('WPF_MES.Feature.CodeMaker.dll', 'WPF_MES.Feature.CodeMaker.pdb', 'WPF_MES.Contracts.dll', 'WPF_MES.Contracts.pdb')
+            Copy-FilesToStage $td 'Features\CodeMaker' @('*.dll', '*.pdb') @('WPF_MES.Feature.CodeMaker.dll', 'WPF_MES.Feature.CodeMaker.pdb', 'WPF_MES.Contracts.dll', 'WPF_MES.Contracts.pdb', 'WPF_MES.Shared.dll', 'WPF_MES.Shared.pdb', 'WPF_MES_MVVM.dll', 'WPF_MES_MVVM.pdb', 'CommunityToolkit.Mvvm.dll', 'Oracle.ManagedDataAccess.dll', 'System.DirectoryServices.Protocols.dll')
+            Get-ChildItem -LiteralPath (Join-Path $StageDir 'Features\CodeMaker') -Filter 'WPF_MES.Module.*' -File -ErrorAction SilentlyContinue |
+                ForEach-Object { Remove-Item -LiteralPath $_.FullName -Force }
+            Copy-FilesToStage $td 'SharedRuntime' @('Oracle.ManagedDataAccess.dll', 'System.DirectoryServices.Protocols.dll')
         }
         'CodeMaker.Core' { Copy-FilesToStage $td 'Features\CodeMaker' @('CodeMaker.Core.dll', 'CodeMaker.Core.pdb') }
         'CodeMaker.Data' { Copy-FilesToStage $td 'Features\CodeMaker' @('CodeMaker.Data.dll', 'CodeMaker.Data.pdb') }
+        'KanbanManager.Feature' {
+            Copy-FilesToStage $td 'Features' @('WPF_MES.Feature.KanbanManager.dll', 'WPF_MES.Feature.KanbanManager.pdb')
+            Copy-FilesToStage $td 'Features\KanbanManager' @('KanbanManager.Core.dll', 'KanbanManager.Core.pdb')
+            Copy-FilesToStage $td 'SharedRuntime' @('Oracle.ManagedDataAccess.dll', 'System.DirectoryServices.Protocols.dll')
+        }
+        'KanbanManager.Core' { Copy-FilesToStage $td 'Features\KanbanManager' @('KanbanManager.Core.dll', 'KanbanManager.Core.pdb') }
         default { Copy-FilesToStage $td '.' @('*.dll', '*.pdb') }
     }
 

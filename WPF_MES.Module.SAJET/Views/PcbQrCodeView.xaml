@@ -25,7 +25,7 @@
             <TextBlock Text="PCB 二维码管理"
                        FontSize="16"
                        FontWeight="Bold"
-                       Foreground="White"/>
+                       Foreground="{StaticResource OnPrimaryBrush}"/>
         </Border>
 
         <!-- 主体 -->
@@ -51,7 +51,7 @@
                         BorderThickness="{StaticResource CardBorderThickness}"
                         CornerRadius="{StaticResource CardCornerRadius}"
                         Padding="10"
-                        Margin="0,0,0,10">
+                        Margin="0,0,0,10" Effect="{StaticResource SoftShadow}">
                     <StackPanel>
                         <TextBlock Text="查询条件"
                                    FontWeight="Bold"
@@ -108,7 +108,7 @@
                         BorderBrush="{StaticResource CardBorderBrush}"
                         BorderThickness="{StaticResource CardBorderThickness}"
                         CornerRadius="{StaticResource CardCornerRadius}"
-                        Margin="0,0,0,10">
+                        Margin="0,0,0,10" Effect="{StaticResource SoftShadow}">
                     <Grid>
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto"/>
@@ -152,7 +152,7 @@
                         BorderBrush="{StaticResource CardBorderBrush}"
                         BorderThickness="{StaticResource CardBorderThickness}"
                         CornerRadius="{StaticResource CardCornerRadius}"
-                        Padding="10">
+                        Padding="10" Effect="{StaticResource SoftShadow}">
                     <StackPanel>
                         <TextBlock Text="选中记录编辑"
                                    FontWeight="Bold"
@@ -223,7 +223,7 @@
                     Background="{StaticResource CardBackgroundBrush}"
                     BorderBrush="{StaticResource CardBorderBrush}"
                     BorderThickness="{StaticResource CardBorderThickness}"
-                    CornerRadius="{StaticResource CardCornerRadius}">
+                    CornerRadius="{StaticResource CardCornerRadius}" Effect="{StaticResource SoftShadow}">
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>

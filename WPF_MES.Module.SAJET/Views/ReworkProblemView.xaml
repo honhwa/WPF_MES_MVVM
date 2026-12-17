@@ -47,9 +47,9 @@
         <!-- 顶部标题 -->
         <Border Grid.Row="0" Background="{StaticResource PrimaryBrush}" Padding="14,10">
             <Grid>
-                <TextBlock Text="待处理问题区" FontSize="16" FontWeight="Bold" Foreground="White" VerticalAlignment="Center"/>
+                <TextBlock Text="待处理问题区" FontSize="16" FontWeight="Bold" Foreground="{StaticResource OnPrimaryBrush}" VerticalAlignment="Center"/>
                 <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
-                    <TextBlock Text="{Binding StatusText}" Foreground="White" Opacity="0.8" VerticalAlignment="Center" Margin="0,0,15,0"/>
+                    <TextBlock Text="{Binding StatusText}" Foreground="{StaticResource OnPrimaryBrush}" Opacity="0.8" VerticalAlignment="Center" Margin="0,0,15,0"/>
                     <Button Content="立即刷新" Command="{Binding RefreshCommand}" Style="{StaticResource SecondaryButton}" Width="90" Height="28" IsEnabled="{Binding IsBusy, Converter={StaticResource InverseBool}}"/>
                 </StackPanel>
             </Grid>
@@ -69,7 +69,7 @@
             <Border Grid.Column="0"
                     Background="{StaticResource CardBackgroundBrush}"
                     BorderBrush="{StaticResource CardBorderBrush}"
-                    BorderThickness="{StaticResource CardBorderThickness}" CornerRadius="{StaticResource CardCornerRadius}">
+                    BorderThickness="{StaticResource CardBorderThickness}" CornerRadius="{StaticResource CardCornerRadius}" Effect="{StaticResource SoftShadow}">
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
@@ -101,7 +101,7 @@
             <Border Grid.Column="2"
                     Background="{StaticResource CardBackgroundBrush}"
                     BorderBrush="{StaticResource CardBorderBrush}"
-                    BorderThickness="{StaticResource CardBorderThickness}" CornerRadius="{StaticResource CardCornerRadius}">
+                    BorderThickness="{StaticResource CardBorderThickness}" CornerRadius="{StaticResource CardCornerRadius}" Effect="{StaticResource SoftShadow}">
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
@@ -117,7 +117,7 @@
                             <!-- 序号 -->
                             <StackPanel Margin="0,0,0,16">
                                 <TextBlock Text="序号 (SERIAL_NUMBER)" Style="{StaticResource DetailLabel}" Margin="0,0,0,6"/>
-                                <Border Background="#FAFAFA" BorderBrush="{StaticResource CardBorderBrush}" BorderThickness="{StaticResource CardBorderThickness}" CornerRadius="{StaticResource CardCornerRadius}" Padding="10,8">
+                                <Border Background="{StaticResource PageBackgroundBrush}" BorderBrush="{StaticResource CardBorderBrush}" BorderThickness="{StaticResource CardBorderThickness}" CornerRadius="{StaticResource CardCornerRadius}" Padding="10,8">
                                     <TextBlock Text="{Binding DetailSerialNumber}" Style="{StaticResource DetailValue}" FontSize="16"/>
                                 </Border>
                             </StackPanel>
@@ -141,8 +141,8 @@
                             <!-- 问题原因 -->
                             <StackPanel Margin="0,0,0,16">
                                 <TextBlock Text="问题原因 (REASON || QUERY)" Style="{StaticResource DetailLabel}" Margin="0,0,0,6"/>
-                                <Border Background="#FFF6DC" BorderBrush="#E8A000" BorderThickness="1" CornerRadius="4" Padding="10,8">
-                                    <TextBlock Text="{Binding DetailReason}" Style="{StaticResource DetailValue}" Foreground="#B57000" TextWrapping="Wrap"/>
+                                <Border Background="{StaticResource WarningBgBrush}" BorderBrush="{StaticResource WarningFgBrush}" BorderThickness="1" CornerRadius="4" Padding="10,8">
+                                    <TextBlock Text="{Binding DetailReason}" Style="{StaticResource DetailValue}" Foreground="{StaticResource WarningFgBrush}" TextWrapping="Wrap"/>
                                 </Border>
                             </StackPanel>
 
@@ -161,7 +161,7 @@
             <Border Grid.Column="4"
                     Background="{StaticResource CardBackgroundBrush}"
                     BorderBrush="{StaticResource CardBorderBrush}"
-                    BorderThickness="{StaticResource CardBorderThickness}" CornerRadius="{StaticResource CardCornerRadius}">
+                    BorderThickness="{StaticResource CardBorderThickness}" CornerRadius="{StaticResource CardCornerRadius}" Effect="{StaticResource SoftShadow}">
                 <Grid>
                     <!-- 修改行定义：让建议区和条件区按比例分配空间 -->
                     <Grid.RowDefinitions>
@@ -175,8 +175,8 @@
                         <!-- 3: 处理表单 -->
                     </Grid.RowDefinitions>
 
-                    <Border Grid.Row="0" Style="{StaticResource InfoCardHeaderStyle}" Background="#E8F5E9" BorderBrush="#2E7D32">
-                        <TextBlock Text="解决建议处理" FontWeight="Bold" Foreground="#2E7D32"/>
+                    <Border Grid.Row="0" Style="{StaticResource InfoCardHeaderStyle}" Background="{StaticResource SuccessBgBrush}" BorderBrush="{StaticResource SuccessFgBrush}">
+                        <TextBlock Text="解决建议处理" FontWeight="Bold" Foreground="{StaticResource SuccessFgBrush}"/>
                     </Border>
 
                     <!-- 建议文字区 -->
@@ -190,7 +190,7 @@
                     </ScrollViewer>
 
                     <!-- ================= 条件输入与条件列表 ================= -->
-                    <Grid Grid.Row="2" Background="#F7F9FB" Margin="0">
+                    <Grid Grid.Row="2" Background="{StaticResource SecondaryBgBrush}" Margin="0">
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto"/>
                             <!-- 条件输入栏 -->
@@ -252,7 +252,7 @@
                                                 <Button Content="×"
                                                         Width="24" Height="20"
                                                         FontSize="14"
-                                                        Foreground="#8899AA"
+                                                        Foreground="{StaticResource TextSecondaryBrush}"
                                                         Background="Transparent"
                                                         BorderThickness="0"
                                                         Cursor="Hand"
@@ -268,8 +268,8 @@
                                                                         </Border>
                                                                         <ControlTemplate.Triggers>
                                                                             <Trigger Property="IsMouseOver" Value="True">
-                                                                                <Setter TargetName="Bd" Property="Background" Value="#FDE7E7"/>
-                                                                                <Setter Property="Foreground" Value="#C83232"/>
+                                                                                <Setter TargetName="Bd" Property="Background" Value="{StaticResource DangerBgBrush}"/>
+                                                                                <Setter Property="Foreground" Value="{StaticResource DangerFgBrush}"/>
                                                                             </Trigger>
                                                                         </ControlTemplate.Triggers>
                                                                     </ControlTemplate>
@@ -287,7 +287,7 @@
                     </Grid>
 
                     <!-- ================= 处理表单区 ================= -->
-                    <Border Grid.Row="3" Background="#F7F9FB" BorderBrush="{StaticResource CardBorderBrush}" BorderThickness="0,1,0,0" Padding="15">
+                    <Border Grid.Row="3" Background="{StaticResource SecondaryBgBrush}" BorderBrush="{StaticResource CardBorderBrush}" BorderThickness="0,1,0,0" Padding="15">
                         <Grid>
                             <Grid.RowDefinitions>
                                 <RowDefinition Height="Auto"/>
@@ -309,7 +309,7 @@
                                     <ColumnDefinition Width="*"/>
                                 </Grid.ColumnDefinitions>
                                 <TextBlock Grid.Column="0" Text="处理人" Style="{StaticResource FormLabel}"/>
-                                <TextBox Grid.Column="1" Text="{Binding InputEmpSfis}" IsReadOnly="True" Background="#E0E0E0" Height="28" Padding="8,0" VerticalContentAlignment="Center"/>
+                                <TextBox Grid.Column="1" Text="{Binding InputEmpSfis}" IsReadOnly="True" Background="{StaticResource SecondaryHoverBrush}" Height="28" Padding="8,0" VerticalContentAlignment="Center"/>
                             </Grid>
 
                             <!-- 处理方式 (预设下拉) -->

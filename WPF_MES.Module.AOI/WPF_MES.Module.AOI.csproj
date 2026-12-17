@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <TargetFramework>net10.0-windows</TargetFramework>
@@ -10,7 +10,7 @@
 
   <ItemGroup>
     <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
-    <PackageReference Include="Oracle.ManagedDataAccess.Core" Version="23.26.301" />
+    <PackageReference Include="Oracle.ManagedDataAccess.Core" Version="23.26.401" />
   </ItemGroup>
 
   <ItemGroup>
@@ -30,12 +30,11 @@
 		<ItemGroup>
 			<ModuleFiles Include="$(TargetDir)$(AssemblyName).dll" />
 			<ModuleFiles Include="$(TargetDir)$(AssemblyName).pdb" />
-			<!-- Oracle 驱动由模块自带，不污染宿主 EXE 目录 -->
-			<ModuleFiles Include="$(TargetDir)Oracle.ManagedDataAccess.dll" />
-			<ModuleFiles Include="$(TargetDir)System.DirectoryServices.Protocols.dll" />
 		</ItemGroup>
-
-		<Copy SourceFiles="@(ModuleFiles)" DestinationFolder="$(HostModulesDir)" SkipUnchangedFiles="true" ContinueOnError="WarnAndContinue" />
+		<Delete Files="$(HostModulesDir)Oracle.ManagedDataAccess.dll;$(HostModulesDir)System.DirectoryServices.Protocols.dll" ContinueOnError="WarnAndContinue" />
+<Copy SourceFiles="@(ModuleFiles)" DestinationFolder="$(HostModulesDir)" SkipUnchangedFiles="true" ContinueOnError="WarnAndContinue" />
 	</Target>
+
+  <Import Project="..\build\SharedRuntime.targets" />
 
 </Project>

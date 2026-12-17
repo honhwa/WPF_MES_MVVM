@@ -1,0 +1,223 @@
+<UserControl x:Class="KanbanManager.Feature.Views.KanbanManagerView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             FontFamily="Microsoft YaHei"
+             FontSize="13"
+             Background="{StaticResource PageBackgroundBrush}">
+
+    <TabControl Margin="12"
+                Background="Transparent"
+                BorderThickness="0"
+                Padding="0"
+                SelectedIndex="{Binding SelectedTabIndex, Mode=TwoWay}"
+                ItemContainerStyle="{StaticResource FlatTabItem}">
+
+        <TabItem Header="看板管理">
+            <Grid Margin="4">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <Border Grid.Row="0"
+                        Background="{StaticResource CardBackgroundBrush}"
+                        BorderBrush="{StaticResource CardBorderBrush}"
+                        BorderThickness="{StaticResource CardBorderThickness}"
+                        CornerRadius="{StaticResource CardCornerRadius}"
+                        Padding="16,12"
+                        Margin="0,0,0,12">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="75"/>
+                            <ColumnDefinition Width="180"/>
+                            <ColumnDefinition Width="75"/>
+                            <ColumnDefinition Width="180"/>
+                            <ColumnDefinition Width="75"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+
+                        <TextBlock Grid.Row="0" Grid.Column="0" Text="ID" Style="{StaticResource CaptionLabel}"/>
+                        <TextBox Grid.Row="0" Grid.Column="1" Text="{Binding EditId}" IsReadOnly="True" Margin="0,0,12,8"/>
+                        <TextBlock Grid.Row="0" Grid.Column="2" Text="名称" Style="{StaticResource CaptionLabel}"/>
+                        <TextBox Grid.Row="0" Grid.Column="3" Text="{Binding EditName, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,12,8"/>
+                        <TextBlock Grid.Row="0" Grid.Column="4" Text="线别" Style="{StaticResource CaptionLabel}"/>
+                        <TextBox Grid.Row="0" Grid.Column="5" Text="{Binding EditLine, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,8"/>
+
+                        <TextBlock Grid.Row="1" Grid.Column="0" Text="XAML" Style="{StaticResource CaptionLabel}"/>
+                        <TextBox Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" Text="{Binding EditXamlPath, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,12,8"/>
+                        <TextBlock Grid.Row="1" Grid.Column="3" Text="JSON" Style="{StaticResource CaptionLabel}"/>
+                        <TextBox Grid.Row="1" Grid.Column="4" Grid.ColumnSpan="2" Text="{Binding EditJsonPath, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,8"/>
+
+                        <TextBlock Grid.Row="2" Grid.Column="0" Text="参数" Style="{StaticResource CaptionLabel}"/>
+                        <TextBox Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="3" Text="{Binding EditParameters, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,12,0"/>
+                        <CheckBox Grid.Row="2" Grid.Column="4" Content="启用" IsChecked="{Binding EditEnabled}" VerticalAlignment="Center" Margin="0,0,12,0"/>
+                        <ComboBox Grid.Row="2" Grid.Column="5"
+                                  ItemsSource="{Binding NeedUpdateOptions}"
+                                  SelectedItem="{Binding EditNeedUpdate, Mode=TwoWay}"/>
+                    </Grid>
+                </Border>
+
+                <Grid Grid.Row="1">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="220"/>
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="210"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Border Grid.Row="0" Grid.Column="0"
+                            Background="{StaticResource CardBackgroundBrush}"
+                            BorderBrush="{StaticResource CardBorderBrush}"
+                            BorderThickness="{StaticResource CardBorderThickness}"
+                            CornerRadius="{StaticResource CardCornerRadius}"
+                            Padding="8"
+                            Margin="0,0,12,0">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+                            <TextBlock Grid.Row="0" Text="看板定义"
+                                       FontWeight="SemiBold"
+                                       Foreground="{StaticResource TextPrimaryBrush}"
+                                       Margin="4,0,0,8"/>
+                            <DataGrid Grid.Row="1"
+                                      ItemsSource="{Binding Boards}"
+                                      SelectedItem="{Binding SelectedBoard, Mode=TwoWay}"
+                                      Style="{StaticResource DataGridStyle}"
+                                      IsReadOnly="True"
+                                      BorderThickness="0">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="ID" Binding="{Binding Id}" Width="80"/>
+                                    <DataGridTextColumn Header="名称" Binding="{Binding Name}" Width="160"/>
+                                    <DataGridTextColumn Header="线别" Binding="{Binding Line}" Width="100"/>
+                                    <DataGridTextColumn Header="XAML" Binding="{Binding XamlPath}" Width="180"/>
+                                    <DataGridTextColumn Header="JSON" Binding="{Binding JsonPath}" Width="180"/>
+                                    <DataGridTextColumn Header="状态" Binding="{Binding NeedUpdate}" Width="60"/>
+                                    <DataGridCheckBoxColumn Header="启用" Binding="{Binding Enabled}" Width="60"/>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </Grid>
+                    </Border>
+
+                    <ScrollViewer Grid.Row="0" Grid.Column="1"
+                                  VerticalScrollBarVisibility="Auto"
+                                  HorizontalScrollBarVisibility="Disabled">
+                        <StackPanel>
+                            <Button Content="刷新" Command="{Binding LoadCommand}" Style="{StaticResource SecondaryButton}" Height="32" Margin="0,0,0,8"/>
+                            <Button Content="新增" Command="{Binding NewCommand}" Style="{StaticResource SecondaryButton}" Height="32" Margin="0,0,0,8"/>
+                            <Button Content="保存" Command="{Binding SaveCommand}" Style="{StaticResource PrimaryButton}" Height="32" Margin="0,0,0,8"/>
+                            <Button Content="删除" Command="{Binding DeleteCommand}" Style="{StaticResource DangerButton}" Height="32" Margin="0,0,0,8"/>
+                            <Button Content="发布" Command="{Binding PublishCommand}" Style="{StaticResource PrimaryButton}" Height="32" Margin="0,0,0,8"/>
+                            <Button Content="设为 N" Command="{Binding SetNCommand}" Style="{StaticResource SecondaryButton}" Height="32" Margin="0,0,0,8"/>
+                            <Button Content="设为 S" Command="{Binding SetSCommand}" Style="{StaticResource SecondaryButton}" Height="32" Margin="0,0,0,8"/>
+                            <Button Content="导出看板 CSV" Command="{Binding ExportBoardsCommand}" Style="{StaticResource SecondaryButton}" Height="32" Margin="0,0,0,8"/>
+                            <Button Content="导出终端 CSV" Command="{Binding ExportClientsCommand}" Style="{StaticResource SecondaryButton}" Height="32"/>
+                        </StackPanel>
+                    </ScrollViewer>
+
+                    <Border Grid.Row="1" Grid.ColumnSpan="2"
+                            Background="{StaticResource CardBackgroundBrush}"
+                            BorderBrush="{StaticResource CardBorderBrush}"
+                            BorderThickness="{StaticResource CardBorderThickness}"
+                            CornerRadius="{StaticResource CardCornerRadius}"
+                            Padding="8"
+                            Margin="0,12,0,0">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+                            <TextBlock Grid.Row="0" Text="显示终端心跳"
+                                       FontWeight="SemiBold"
+                                       Foreground="{StaticResource TextPrimaryBrush}"
+                                       Margin="4,0,0,8"/>
+                            <DataGrid Grid.Row="1"
+                                      ItemsSource="{Binding Clients}"
+                                      Style="{StaticResource DataGridStyle}"
+                                      IsReadOnly="True"
+                                      BorderThickness="0">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="CLIENT_ID" Binding="{Binding ClientId}" Width="100"/>
+                                    <DataGridTextColumn Header="BOARD_ID" Binding="{Binding BoardId}" Width="100"/>
+                                    <DataGridTextColumn Header="主机名" Binding="{Binding HostName}" Width="180"/>
+                                    <DataGridTextColumn Header="版本" Binding="{Binding AppVersion}" Width="100"/>
+                                    <DataGridTextColumn Header="最后心跳" Binding="{Binding LastSeenAt}" Width="180"/>
+                                    <DataGridCheckBoxColumn Header="在线" Binding="{Binding Online}" Width="70"/>
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </Grid>
+                    </Border>
+                </Grid>
+
+                <TextBlock Grid.Row="2" Text="{Binding StatusMessage}"
+                           Foreground="{StaticResource TextSecondaryBrush}"
+                           Margin="4,12,0,0"/>
+            </Grid>
+        </TabItem>
+
+        <TabItem Header="系统设置">
+            <Grid Margin="20">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <Border Grid.Row="0"
+                        Background="{StaticResource CardBackgroundBrush}"
+                        BorderBrush="{StaticResource CardBorderBrush}"
+                        BorderThickness="{StaticResource CardBorderThickness}"
+                        CornerRadius="{StaticResource CardCornerRadius}"
+                        Padding="16,14">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="140"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock Grid.Row="0" Grid.Column="0" Text="定义库连接串" Style="{StaticResource CaptionLabel}" VerticalAlignment="Top"/>
+                        <TextBox Grid.Row="0" Grid.Column="1"
+                                 Text="{Binding ConnectionString, UpdateSourceTrigger=PropertyChanged}"
+                                 Height="80"
+                                 AcceptsReturn="True"
+                                 TextWrapping="Wrap"
+                                 VerticalScrollBarVisibility="Auto"
+                                 FontFamily="Consolas"
+                                 FontSize="12"
+                                 Margin="0,0,0,12"/>
+
+                        <TextBlock Grid.Row="1" Grid.Column="0" Text="在线判定超时(秒)" Style="{StaticResource CaptionLabel}"/>
+                        <TextBox Grid.Row="1" Grid.Column="1"
+                                 Text="{Binding OnlineTimeoutText, UpdateSourceTrigger=PropertyChanged}"
+                                 Width="120"
+                                 HorizontalAlignment="Left"
+                                 Margin="0,0,0,12"/>
+
+                        <StackPanel Grid.Row="2" Grid.ColumnSpan="2" Orientation="Horizontal" HorizontalAlignment="Right">
+                            <Button Content="测试连接" Command="{Binding TestConnectionCommand}" Style="{StaticResource SecondaryButton}" Width="100" Height="32" Margin="0,0,8,0"/>
+                            <Button Content="保存设置" Command="{Binding SaveSettingsCommand}" Style="{StaticResource PrimaryButton}" Width="110" Height="32"/>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <TextBlock Grid.Row="1" Text="{Binding SettingsStatusMessage}"
+                           Foreground="{StaticResource TextSecondaryBrush}"
+                           TextWrapping="Wrap"
+                           Margin="4,12,0,0"/>
+            </Grid>
+        </TabItem>
+    </TabControl>
+</UserControl>

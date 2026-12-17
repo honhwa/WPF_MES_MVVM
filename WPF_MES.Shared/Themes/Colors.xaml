@@ -13,6 +13,12 @@
     <SolidColorBrush x:Key="PrimaryGradientMidBrush" Color="{Binding PrimaryGradientMidColor, Source={x:Static theme:ThemePalette.Current}}" />
     <SolidColorBrush x:Key="DangerBrush"         Color="{Binding DangerColor, Source={x:Static theme:ThemePalette.Current}}" />
     <SolidColorBrush x:Key="DangerHoverBrush"    Color="{Binding DangerHoverColor, Source={x:Static theme:ThemePalette.Current}}" />
+    <SolidColorBrush x:Key="DangerBgBrush"       Color="{Binding DangerBgColor, Source={x:Static theme:ThemePalette.Current}}" />
+    <SolidColorBrush x:Key="DangerFgBrush"       Color="{Binding DangerFgColor, Source={x:Static theme:ThemePalette.Current}}" />
+    <SolidColorBrush x:Key="WarningBgBrush"      Color="{Binding WarningBgColor, Source={x:Static theme:ThemePalette.Current}}" />
+    <SolidColorBrush x:Key="WarningFgBrush"      Color="{Binding WarningFgColor, Source={x:Static theme:ThemePalette.Current}}" />
+    <SolidColorBrush x:Key="SuccessBgBrush"      Color="{Binding SuccessBgColor, Source={x:Static theme:ThemePalette.Current}}" />
+    <SolidColorBrush x:Key="SuccessFgBrush"      Color="{Binding SuccessFgColor, Source={x:Static theme:ThemePalette.Current}}" />
 
     <!-- 语义背景 -->
     <SolidColorBrush x:Key="InfoHeaderBrush"     Color="{Binding InfoHeaderColor, Source={x:Static theme:ThemePalette.Current}}" />
@@ -51,6 +57,7 @@
     <SolidColorBrush x:Key="FavoriteStarBrush"    Color="{Binding FavoriteStarColor, Source={x:Static theme:ThemePalette.Current}}" />
     <SolidColorBrush x:Key="OnPrimaryBrush"       Color="{Binding OnPrimaryColor, Source={x:Static theme:ThemePalette.Current}}" />
     <SolidColorBrush x:Key="ShadowBrush"          Color="{Binding ShadowColor, Source={x:Static theme:ThemePalette.Current}}" />
+    <SolidColorBrush x:Key="OverlayBrush"         Color="{Binding OverlayColor, Source={x:Static theme:ThemePalette.Current}}" />
 
     <!-- 侧栏：动态主题，不再固定为暗色 -->
     <SolidColorBrush x:Key="SidebarGroupBrush"       Color="{Binding SidebarGroupColor, Source={x:Static theme:ThemePalette.Current}}" />

@@ -1,4 +1,4 @@
-<Project Sdk="Microsoft.NET.Sdk">
+﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <PropertyGroup>
     <TargetFramework>net10.0-windows</TargetFramework>
@@ -28,14 +28,21 @@
       <!-- 顶层只放插件自身，加载器无需递归扫描 -->
       <FeatureSelf Include="$(TargetDir)$(AssemblyName).dll" />
       <FeatureSelf Include="$(TargetDir)$(AssemblyName).pdb" />
-      <!-- 契约由宿主提供；其余依赖进插件同名子目录 -->
-      <FeaturePayload Include="$(TargetDir)*.dll"
-                      Exclude="$(TargetDir)$(AssemblyName).dll;$(TargetDir)WPF_MES.Contracts.dll" />
-      <FeaturePayload Include="$(TargetDir)*.pdb"
-                      Exclude="$(TargetDir)$(AssemblyName).pdb;$(TargetDir)WPF_MES.Contracts.pdb" />
+      <!-- 宿主程序集、模块和共享依赖都不进插件私有目录 -->
+      <FeaturePayload Include="$(TargetDir)*.dll" />
+      <FeaturePayload Remove="$(TargetDir)$(AssemblyName).dll;$(TargetDir)WPF_MES.Contracts.dll;$(TargetDir)WPF_MES.Shared.dll;$(TargetDir)WPF_MES_MVVM.dll;$(TargetDir)CommunityToolkit.Mvvm.dll;$(TargetDir)WPF_MES.Module.*.dll;$(TargetDir)Oracle.ManagedDataAccess.dll;$(TargetDir)System.DirectoryServices.Protocols.dll" />
+      <FeaturePayload Include="$(TargetDir)*.pdb" />
+      <FeaturePayload Remove="$(TargetDir)$(AssemblyName).pdb;$(TargetDir)WPF_MES.Contracts.pdb;$(TargetDir)WPF_MES.Shared.pdb;$(TargetDir)WPF_MES_MVVM.pdb;$(TargetDir)CommunityToolkit.Mvvm.pdb;$(TargetDir)WPF_MES.Module.*.pdb" />
+
+      <StalePayloadFile Include="$(HostPayloadDir)WPF_MES.Module.*.dll" />
+      <StalePayloadFile Include="$(HostPayloadDir)WPF_MES.Module.*.pdb" />
+      <StalePayloadFile Include="$(HostPayloadDir)WPF_MES.Contracts.dll;$(HostPayloadDir)WPF_MES.Contracts.pdb;$(HostPayloadDir)WPF_MES.Shared.dll;$(HostPayloadDir)WPF_MES.Shared.pdb;$(HostPayloadDir)WPF_MES_MVVM.dll;$(HostPayloadDir)WPF_MES_MVVM.pdb;$(HostPayloadDir)CommunityToolkit.Mvvm.dll;$(HostPayloadDir)CommunityToolkit.Mvvm.pdb;$(HostPayloadDir)Oracle.ManagedDataAccess.dll;$(HostPayloadDir)System.DirectoryServices.Protocols.dll;$(HostPayloadDir)System.Security.Cryptography.Pkcs.dll" />
     </ItemGroup>
+    <Delete Files="@(StalePayloadFile)" ContinueOnError="WarnAndContinue" />
     <Copy SourceFiles="@(FeatureSelf)" DestinationFolder="$(HostFeaturesDir)" SkipUnchangedFiles="true" ContinueOnError="WarnAndContinue" />
     <Copy SourceFiles="@(FeaturePayload)" DestinationFolder="$(HostPayloadDir)" SkipUnchangedFiles="true" ContinueOnError="WarnAndContinue" />
   </Target>
+
+  <Import Project="..\..\build\SharedRuntime.targets" />
 
 </Project>

@@ -35,7 +35,7 @@
                 Padding="14,10">
             <TextBlock Text="清除料件"
                        FontSize="16" FontWeight="Bold"
-                       Foreground="White"/>
+                       Foreground="{StaticResource OnPrimaryBrush}"/>
         </Border>
 
         <!-- 主体 -->
@@ -60,7 +60,7 @@
                         BorderBrush="{StaticResource CardBorderBrush}"
                         BorderThickness="{StaticResource CardBorderThickness}"
                         CornerRadius="{StaticResource CardCornerRadius}"
-                        Margin="0,0,0,10">
+                        Margin="0,0,0,10" Effect="{StaticResource SoftShadow}">
                     <Grid>
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto"/>
@@ -115,7 +115,7 @@
                         BorderThickness="{StaticResource CardBorderThickness}"
                         CornerRadius="{StaticResource CardCornerRadius}"
                         Margin="0,0,0,10"
-                        ClipToBounds="True">
+                        ClipToBounds="True" Effect="{StaticResource SoftShadow}">
                     <Grid>
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto"/>
@@ -140,7 +140,7 @@
                                             <Button Content="×"
                                                     Width="24" Height="20"
                                                     FontSize="14"
-                                                    Foreground="#8899AA"
+                                                    Foreground="{StaticResource TextSecondaryBrush}"
                                                     Background="Transparent"
                                                     BorderThickness="0"
                                                     Cursor="Hand"
@@ -160,9 +160,9 @@
                                                                     <ControlTemplate.Triggers>
                                                                         <Trigger Property="IsMouseOver" Value="True">
                                                                             <Setter TargetName="Bd" Property="Background"
-                                                                                    Value="#FDE7E7"/>
+                                                                                    Value="{StaticResource DangerBgBrush}"/>
                                                                             <Setter Property="Foreground"
-                                                                                    Value="#C83232"/>
+                                                                                    Value="{StaticResource DangerFgBrush}"/>
                                                                         </Trigger>
                                                                     </ControlTemplate.Triggers>
                                                                 </ControlTemplate>
@@ -184,7 +184,7 @@
                         Background="{StaticResource CardBackgroundBrush}"
                         BorderBrush="{StaticResource CardBorderBrush}"
                         BorderThickness="{StaticResource CardBorderThickness}"
-                        CornerRadius="{StaticResource CardCornerRadius}">
+                        CornerRadius="{StaticResource CardCornerRadius}" Effect="{StaticResource SoftShadow}">
                     <Grid>
                         <Grid.RowDefinitions>
                             <RowDefinition Height="Auto"/>
@@ -241,7 +241,7 @@
                                          IsReadOnly="True"
                                          Height="28" MinWidth="0"
                                          Padding="8,0"
-                                         Background="#F5F5F5"
+                                         Background="{StaticResource SecondaryBgBrush}"
                                          VerticalContentAlignment="Center"/>
 
                                 <TextBlock Grid.Row="3" Grid.Column="0" Text="料号"
@@ -251,7 +251,7 @@
                                          IsReadOnly="True"
                                          Height="28" MinWidth="0"
                                          Padding="8,0"
-                                         Background="#F5F5F5"
+                                         Background="{StaticResource SecondaryBgBrush}"
                                          VerticalContentAlignment="Center"/>
 
                                 <TextBlock Grid.Row="4" Grid.Column="0" Text="料件"
@@ -286,7 +286,7 @@
                     Background="{StaticResource CardBackgroundBrush}"
                     BorderBrush="{StaticResource CardBorderBrush}"
                     BorderThickness="{StaticResource CardBorderThickness}"
-                    CornerRadius="{StaticResource CardCornerRadius}">
+                    CornerRadius="{StaticResource CardCornerRadius}" Effect="{StaticResource SoftShadow}">
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
@@ -319,8 +319,8 @@
         <Border Grid.Row="2"
                 Background="{StaticResource CardBackgroundBrush}"
                 BorderBrush="{StaticResource CardBorderBrush}"
-                BorderThickness="0,1,0,0"
-                Padding="16,12">
+                BorderThickness="{StaticResource CardBorderThickness}"
+                Padding="16,12" Effect="{StaticResource SoftShadow}">
             <Button Content="全部删除（备份+删除）"
                     Command="{Binding DeleteAllCommand}"
                     Style="{StaticResource DangerButton}"

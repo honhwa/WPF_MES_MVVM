@@ -25,6 +25,7 @@ public static class FeatureModuleLoader
     /// </summary>
     public static IReadOnlyList<IFeatureModule> LoadAll(out List<string> errors)
     {
+        SharedRuntime.Register();
         errors = new List<string>();
         var features = new List<IFeatureModule>();
 
@@ -92,9 +93,8 @@ public static class FeatureModuleLoader
         {
             if (string.IsNullOrWhiteSpace(assemblyName.Name)) return null;
 
-            var existing = Default.Assemblies.FirstOrDefault(a =>
-                string.Equals(a.GetName().Name, assemblyName.Name, StringComparison.OrdinalIgnoreCase));
-            if (existing is not null) return existing;
+            var shared = SharedRuntime.TryLoad(assemblyName);
+            if (shared is not null) return shared;
 
             foreach (var dir in _probeDirs)
             {

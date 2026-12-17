@@ -1,4 +1,4 @@
-# CodeMaker 条码生成功能插件
+﻿# CodeMaker 条码生成功能插件
 
 基于 C# / WPF / ZXing.NET 的条码与二维码生成功能，作为 MES 的**功能插件**运行，菜单路径为 `P13程序执行 / CodeMaker / 条码生成器`。
 
@@ -23,7 +23,7 @@
 ```
 
 `CodeMaker.Feature` 的构建后目标会把插件及全部依赖 DLL 自动复制到
-`WPF_MES_MVVM/bin/<配置>/net10.0-windows/Features/`：插件清单 `WPF_MES.Feature.CodeMaker.dll` 放顶层，私有依赖放 `Features/CodeMaker/`。加载器只扫描顶层一层目录，依赖优先从同名子目录解析。`WPF_MES.Contracts.dll` 由宿主提供，不会重复复制。
+`WPF_MES_MVVM/bin/<配置>/net10.0-windows/Features/`：插件清单 `WPF_MES.Feature.CodeMaker.dll` 放顶层，私有依赖放 `Features/CodeMaker/`。加载器只扫描顶层一层目录，插件私有依赖从同名子目录解析。`WPF_MES.Contracts.dll` 由宿主提供，不会重复复制；Oracle 驱动和 `System.DirectoryServices.Protocols.dll` 由 `build/SharedRuntime.targets` 统一复制到宿主 `SharedRuntime/`，不再放进 `Features/CodeMaker/`。
 
 ## 3. 界面使用流程
 
@@ -407,7 +407,7 @@ Console.WriteLine($"成功 {results.Count(r => r.Success)} / {results.Count}");
 - 插件由主程序通过 `Assembly.LoadFrom` 加载，UI 直接使用共享主题资源（`PrimaryBrush`、`CardBackgroundBrush`、`PrimaryButton`、`DataGridStyle`、`BoolToVisibility` 等），不要再定义插件私有主题；`DataGrid` 需显式写 `AutoGenerateColumns="True"` 以覆盖共享样式的默认值。
 - 插件会注入所有菜单式 Shell 模块；独立窗口模块不构建菜单，因此不会显示。
 - `WPF_MES.Contracts.dll` 由宿主提供，不要复制到 `Features/`。
-- 数据库驱动版本需与宿主兼容（本插件使用 `Oracle.ManagedDataAccess.Core 23.26.301`，与 AOI/GEDTA/SAJET 模块一致）。
+- 数据库驱动版本需与宿主兼容（本插件使用 `Oracle.ManagedDataAccess.Core 23.26.401`，与 AOI/GEDTA/SAJET 模块一致）。
 
 ## 10. 主要依赖
 
@@ -417,6 +417,7 @@ Console.WriteLine($"成功 {results.Count(r => r.Success)} / {results.Count}");
 | `System.Drawing.Common` | 8.0.10 | 图文合成与图片保存 |
 | `Microsoft.Data.SqlClient` | 5.2.2 | SQL Server 驱动 |
 | `Microsoft.Data.Sqlite` | 8.0.10 | SQLite 驱动 |
-| `MySqlConnector` | 2.3.5 | MySQL/MariaDB 驱动 |
-| `Oracle.ManagedDataAccess.Core` | 23.26.301 | Oracle 托管驱动，无需客户端 |
+| `SQLitePCLRaw.bundle_e_sqlite3` | 2.1.12 | 修复 SQLite 原生库安全公告 |
+| `MySqlConnector` | 2.6.1 | MySQL/MariaDB 驱动 |
+| `Oracle.ManagedDataAccess.Core` | 23.26.401 | Oracle 托管驱动，无需客户端 |
 | `System.Data.Odbc` | 8.0.1 | ODBC 数据源驱动 |

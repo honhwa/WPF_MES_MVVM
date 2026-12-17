@@ -372,61 +372,127 @@ public partial class CartonInfoViewModel : ObservableObject
     [RelayCommand]
     private void Wqc()
     {
-        string cartonNo = WqcCartonNo.Trim();
-        if (cartonNo.Length == 0)
+        var cartons = WqcCartonNo
+            .Split(WqcSeparators, StringSplitOptions.RemoveEmptyEntries)
+            .Select(x => x.Trim())
+            .Where(x => x.Length > 0)
+            .ToList();
+
+        if (cartons.Count == 0)
         {
             WPF_MES.Shared.ThemedMessageBox.Show("请输入箱号。", "提示",
                 MessageBoxButton.OK, MessageBoxImage.Warning);
             return;
         }
 
-        try
+        var invalid = new List<string>();
+        var duplicated = new List<string>();
+        var uniqueCartons = new List<string>();
+        var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
+        // 1. 校验存在性并按箱号去重
+        foreach (var carton in cartons)
         {
-            string result = CartonInfoService.ExitQcCarton(cartonNo);
+            if (!seen.Add(carton))
+            {
+                duplicated.Add(carton);
+                continue;
+            }
 
-            Logger.Info($"[CARTON] WQC result: carton={cartonNo}, result={result}");
+            bool exists;
+            try
+            {
+                exists = SajetCommonService.ExistsCarton(carton);
+            }
+            catch (Exception ex)
+            {
+                Logger.Error($"[CARTON] WQC check failed: carton={carton}, error={ex.Message}");
+                invalid.Add($"{carton}（校验失败：{ex.Message}）");
+                continue;
+            }
 
-            if (result == "OK")
-            {
-                WPF_MES.Shared.ThemedMessageBox.Show($"箱号 {cartonNo} 已退出 QC。", "成功",
-                    MessageBoxButton.OK, MessageBoxImage.Information);
-                WqcCartonNo = string.Empty;
-
-                // 刷新列表
-                Search();
-            }
-            else if (result == "DELETE FAILED")
-            {
-                WPF_MES.Shared.ThemedMessageBox.Show("退出失败，未影响任何记录。", "操作失败",
-                    MessageBoxButton.OK, MessageBoxImage.Warning);
-            }
-            else if (result.StartsWith("NO_DATA_FOUND"))
-            {
-                WPF_MES.Shared.ThemedMessageBox.Show($"未找到匹配的箱号记录：{cartonNo}。", "未找到数据",
-                    MessageBoxButton.OK, MessageBoxImage.Warning);
-            }
-            else if (result.StartsWith("ERROR:"))
-            {
-                WPF_MES.Shared.ThemedMessageBox.Show(result.Substring(6).Trim(), "执行错误",
-                    MessageBoxButton.OK, MessageBoxImage.Error);
-            }
-            else if (string.IsNullOrEmpty(result))
-            {
-                WPF_MES.Shared.ThemedMessageBox.Show("操作未返回结果，请重试。", "未知结果",
-                    MessageBoxButton.OK, MessageBoxImage.Warning);
-            }
+            if (exists)
+                uniqueCartons.Add(carton);
             else
+                invalid.Add(carton);
+        }
+
+        var success = new List<string>();
+        var failures = new List<string>();
+
+        // 2. 逐个退出 QC，不在循环中弹窗
+        foreach (var carton in uniqueCartons)
+        {
+            try
             {
-                WPF_MES.Shared.ThemedMessageBox.Show(result, "执行结果",
-                    MessageBoxButton.OK, MessageBoxImage.Information);
+                string result = CartonInfoService.ExitQcCarton(carton);
+                Logger.Info($"[CARTON] WQC result: carton={carton}, result={result}");
+
+                if (string.Equals(result, "OK", StringComparison.OrdinalIgnoreCase))
+                    success.Add(carton);
+                else
+                    failures.Add($"{carton}：{GetWqcFailureReason(result)}");
+            }
+            catch (Exception ex)
+            {
+                Logger.Error($"[CARTON] WQC failed: carton={carton}, error={ex.Message}");
+                failures.Add($"{carton}：执行异常（{ex.Message}）");
             }
         }
-        catch (Exception ex)
+
+        // 3. 汇总结果
+        var lines = new List<string>
         {
-            Logger.Error($"[CARTON] WQC failed: {ex.Message}");
-            WPF_MES.Shared.ThemedMessageBox.Show("操作失败：" + ex.Message, "错误",
-                MessageBoxButton.OK, MessageBoxImage.Error);
-        }
+            $"本次输入 {cartons.Count} 个箱号，实际处理 {uniqueCartons.Count} 个。",
+            $"成功 {success.Count} 个，失败 {failures.Count} 个，不存在/校验失败 {invalid.Count} 个，重复 {duplicated.Count} 个。",
+        };
+        AppendWqcSummary(lines, "成功", success);
+        AppendWqcSummary(lines, "失败", failures);
+        AppendWqcSummary(lines, "不存在/校验失败", invalid);
+        AppendWqcSummary(lines, "重复", duplicated);
+
+        StatusMessage = $"箱号退出 QC 完成：成功 {success.Count}，失败 {failures.Count}";
+        WqcCartonNo = string.Empty;
+
+        if (success.Count > 0)
+            Search();
+
+        WPF_MES.Shared.ThemedMessageBox.Show(
+            string.Join("\n", lines),
+            "退出 QC 结果",
+            MessageBoxButton.OK,
+            failures.Count == 0 && invalid.Count == 0
+                ? MessageBoxImage.Information
+                : MessageBoxImage.Warning);
+    }
+
+    private static readonly char[] WqcSeparators =
+    [
+        ' ', '\t', '\r', '\n', ',', '，', ';', '；',
+    ];
+
+    private static string GetWqcFailureReason(string? result)
+    {
+        if (string.IsNullOrWhiteSpace(result)) return "操作未返回结果";
+        if (result.Equals("DELETE FAILED", StringComparison.OrdinalIgnoreCase))
+            return "退出失败，未影响任何记录";
+        if (result.StartsWith("NO_DATA_FOUND", StringComparison.OrdinalIgnoreCase))
+            return "未找到匹配的箱号记录";
+        if (result.StartsWith("ERROR:", StringComparison.OrdinalIgnoreCase))
+            return result[6..].Trim();
+        return result.Trim();
+    }
+
+    private static void AppendWqcSummary(List<string> lines, string title, List<string> items)
+    {
+        if (items.Count == 0) return;
+
+        const int maxItems = 20;
+        lines.Add($"{title}（{items.Count}）：");
+        foreach (var item in items.Take(maxItems))
+            lines.Add("  " + item);
+        if (items.Count > maxItems)
+            lines.Add($"  ……另有 {items.Count - maxItems} 项");
     }
 
     // ============ 内部：批量更新状态 ============

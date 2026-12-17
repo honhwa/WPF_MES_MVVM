@@ -42,7 +42,7 @@
             <TextBlock Text="序号状态查询"
                        FontSize="16"
                        FontWeight="Bold"
-                       Foreground="White"/>
+                       Foreground="{StaticResource OnPrimaryBrush}"/>
         </Border>
 
         <!-- ===== 查询栏 ===== -->

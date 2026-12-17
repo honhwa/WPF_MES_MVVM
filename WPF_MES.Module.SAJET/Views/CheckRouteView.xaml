@@ -1,83 +1,17 @@
-<UserControl x:Class="WPF_MES.Module.SAJET.Views.CheckRouteView"
+﻿<UserControl x:Class="WPF_MES.Module.SAJET.Views.CheckRouteView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              FontFamily="Microsoft YaHei"
              FontSize="13">
 
-    <UserControl.Resources>
-        <!-- 主按钮 -->
-        <Style x:Key="PrimaryButton" TargetType="Button">
-            <Setter Property="Height" Value="28"/>
-            <Setter Property="FontSize" Value="13"/>
-            <Setter Property="Foreground" Value="White"/>
-            <Setter Property="BorderThickness" Value="0"/>
-            <Setter Property="Cursor" Value="Hand"/>
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="Button">
-                        <Border x:Name="Bd" Background="#007ACC" CornerRadius="3">
-                            <ContentPresenter HorizontalAlignment="Center"
-                                              VerticalAlignment="Center"/>
-                        </Border>
-                        <ControlTemplate.Triggers>
-                            <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="Bd" Property="Background" Value="#005A9E"/>
-                            </Trigger>
-                            <Trigger Property="IsEnabled" Value="False">
-                                <Setter TargetName="Bd" Property="Background" Value="#CCCCCC"/>
-                            </Trigger>
-                        </ControlTemplate.Triggers>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
-
+    <UserControl.Resources><ResourceDictionary>
+<ResourceDictionary.MergedDictionaries>
+<ResourceDictionary Source="pack://application:,,,/WPF_MES.Shared;component/Themes/SharedStyles.xaml"/>
+</ResourceDictionary.MergedDictionaries>
+<!-- 主按钮 -->
         <!-- 次要按钮 -->
-        <Style x:Key="SecondaryButton" TargetType="Button" BasedOn="{StaticResource PrimaryButton}">
-            <Setter Property="Template">
-                <Setter.Value>
-                    <ControlTemplate TargetType="Button">
-                        <Border x:Name="Bd"
-                                Background="#F0F0F0"
-                                BorderBrush="#CCCCCC"
-                                BorderThickness="1"
-                                CornerRadius="3">
-                            <ContentPresenter HorizontalAlignment="Center"
-                                              VerticalAlignment="Center"
-                                              TextElement.Foreground="Black"/>
-                        </Border>
-                        <ControlTemplate.Triggers>
-                            <Trigger Property="IsMouseOver" Value="True">
-                                <Setter TargetName="Bd" Property="Background" Value="#E0E0E0"/>
-                            </Trigger>
-                            <Trigger Property="IsEnabled" Value="False">
-                                <Setter TargetName="Bd" Property="Background" Value="#F5F5F5"/>
-                                <Setter Property="Foreground" Value="#999999"/>
-                            </Trigger>
-                        </ControlTemplate.Triggers>
-                    </ControlTemplate>
-                </Setter.Value>
-            </Setter>
-        </Style>
-
         <!-- 表格样式 -->
-        <Style x:Key="DataGridStyle" TargetType="DataGrid">
-            <Setter Property="AutoGenerateColumns" Value="False"/>
-            <Setter Property="CanUserAddRows" Value="False"/>
-            <Setter Property="CanUserDeleteRows" Value="False"/>
-            <Setter Property="HeadersVisibility" Value="Column"/>
-            <Setter Property="SelectionMode" Value="Single"/>
-            <Setter Property="SelectionUnit" Value="FullRow"/>
-            <Setter Property="GridLinesVisibility" Value="Horizontal"/>
-            <Setter Property="RowHeight" Value="26"/>
-            <Setter Property="Background" Value="White"/>
-            <Setter Property="BorderBrush" Value="#DDDDDD"/>
-            <Setter Property="BorderThickness" Value="1"/>
-            <Setter Property="AlternationCount" Value="2"/>
-            <Setter Property="ColumnHeaderHeight" Value="30"/>
-            <Setter Property="HorizontalGridLinesBrush" Value="#EEEEEE"/>
-        </Style>
-    </UserControl.Resources>
+</ResourceDictionary></UserControl.Resources>
 
     <Grid>
         <Grid.RowDefinitions>
@@ -86,15 +20,15 @@
         </Grid.RowDefinitions>
 
         <!-- ============ 顶部标题栏 ============ -->
-        <Border Grid.Row="0" Background="#007ACC" Padding="12,10">
+        <Border Grid.Row="0" Background="{StaticResource PrimaryBrush}" Padding="12,10">
             <TextBlock Text="流程查询"
                        FontSize="16"
                        FontWeight="Bold"
-                       Foreground="White"/>
+                       Foreground="{StaticResource OnPrimaryBrush}"/>
         </Border>
 
         <!-- ============ 主体：三列布局 ============ -->
-        <Grid Grid.Row="1" Margin="10" Background="#F5F7FA">
+        <Grid Grid.Row="1" Margin="10" Background="{StaticResource PageBackgroundBrush}">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="280"/>
                 <ColumnDefinition Width="5"/>
@@ -105,10 +39,10 @@
 
             <!-- ===== 左：流程列表 ===== -->
             <Border Grid.Column="0"
-                    Background="White"
-                    BorderBrush="#DDDDDD"
-                    BorderThickness="1"
-                    CornerRadius="4">
+                    Background="{StaticResource CardBackgroundBrush}"
+                    BorderBrush="{StaticResource CardBorderBrush}"
+                    BorderThickness="{StaticResource CardBorderThickness}"
+                    CornerRadius="{StaticResource CardCornerRadius}" Effect="{StaticResource SoftShadow}">
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
@@ -117,12 +51,12 @@
                     </Grid.RowDefinitions>
 
                     <Border Grid.Row="0"
-                            Background="#E8EEF7"
+                            Background="{StaticResource InfoHeaderBrush}"
                             Padding="10,8"
                             CornerRadius="4,4,0,0">
                         <TextBlock Text="流程列表"
                                    FontWeight="Bold"
-                                   Foreground="#007ACC"/>
+                                   Foreground="{StaticResource PrimaryBrush}"/>
                     </Border>
 
                     <!-- 搜索 -->
@@ -164,14 +98,14 @@
             <GridSplitter Grid.Column="1"
                           HorizontalAlignment="Stretch"
                           VerticalAlignment="Stretch"
-                          Background="#DDDDDD"/>
+                          Background="{StaticResource CardBorderBrush}"/>
 
             <!-- ===== 中：工序条件 ===== -->
             <Border Grid.Column="2"
-                    Background="White"
-                    BorderBrush="#DDDDDD"
-                    BorderThickness="1"
-                    CornerRadius="4">
+                    Background="{StaticResource CardBackgroundBrush}"
+                    BorderBrush="{StaticResource CardBorderBrush}"
+                    BorderThickness="{StaticResource CardBorderThickness}"
+                    CornerRadius="{StaticResource CardCornerRadius}" Effect="{StaticResource SoftShadow}">
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
@@ -180,17 +114,17 @@
                     </Grid.RowDefinitions>
 
                     <Border Grid.Row="0"
-                            Background="#E8EEF7"
+                            Background="{StaticResource InfoHeaderBrush}"
                             Padding="10,8"
                             CornerRadius="4,4,0,0">
                         <Grid>
                             <TextBlock Text="工序筛选条件"
                                        FontWeight="Bold"
-                                       Foreground="#007ACC"
+                                       Foreground="{StaticResource PrimaryBrush}"
                                        HorizontalAlignment="Left"/>
                             <TextBlock Text="☑ 必过   ◪ 必不过   ☐ 忽略"
                                        FontSize="11"
-                                       Foreground="#666666"
+                                       Foreground="{StaticResource TextSecondaryBrush}"
                                        HorizontalAlignment="Right"/>
                         </Grid>
                     </Border>
@@ -227,8 +161,8 @@
                     </DataGrid>
 
                     <Border Grid.Row="2"
-                            Background="#F5F5F5"
-                            BorderBrush="#DDDDDD"
+                            Background="{StaticResource SecondaryBgBrush}"
+                            BorderBrush="{StaticResource CardBorderBrush}"
                             BorderThickness="0,1,0,0"
                             Padding="10,8">
                         <Button Content="查询符合条件的流程"
@@ -244,14 +178,14 @@
             <GridSplitter Grid.Column="3"
                           HorizontalAlignment="Stretch"
                           VerticalAlignment="Stretch"
-                          Background="#DDDDDD"/>
+                          Background="{StaticResource CardBorderBrush}"/>
 
             <!-- ===== 右：流程展示 ===== -->
             <Border Grid.Column="4"
-                    Background="White"
-                    BorderBrush="#DDDDDD"
-                    BorderThickness="1"
-                    CornerRadius="4">
+                    Background="{StaticResource CardBackgroundBrush}"
+                    BorderBrush="{StaticResource CardBorderBrush}"
+                    BorderThickness="{StaticResource CardBorderThickness}"
+                    CornerRadius="{StaticResource CardCornerRadius}" Effect="{StaticResource SoftShadow}">
                 <Grid>
                     <Grid.RowDefinitions>
                         <RowDefinition Height="Auto"/>
@@ -261,24 +195,24 @@
                     </Grid.RowDefinitions>
 
                     <Border Grid.Row="0"
-                            Background="#E8EEF7"
+                            Background="{StaticResource InfoHeaderBrush}"
                             Padding="10,8"
                             CornerRadius="4,4,0,0">
                         <TextBlock Text="流程步骤"
                                    FontWeight="Bold"
-                                   Foreground="#007ACC"/>
+                                   Foreground="{StaticResource PrimaryBrush}"/>
                     </Border>
 
                     <!-- 流程名 -->
                     <Border Grid.Row="1"
-                        Background="#F0F7FF"
-                        BorderBrush="#B8D8F0"
+                        Background="{StaticResource InfoHeaderBrush}"
+                        BorderBrush="{StaticResource SecondaryBorderBrush}"
                         BorderThickness="0,0,0,1"
                         Padding="10,4">
                         <TextBox Text="{Binding SelectedRoute, TargetNullValue='(未选择)'}"
                              FontWeight="Bold"
                              FontSize="14"
-                             Foreground="#005A9E"
+                             Foreground="{StaticResource PrimaryHoverBrush}"
                              Background="Transparent"
                              BorderThickness="0"
                              IsReadOnly="True"
@@ -301,11 +235,11 @@
                                 <Setter Property="Padding" Value="10,6"/>
                                 <Style.Triggers>
                                     <DataTrigger Binding="{Binding Necessary}" Value="Y">
-                                        <Setter Property="Foreground" Value="#0050C8"/>
+                                        <Setter Property="Foreground" Value="{StaticResource PrimaryBrush}"/>
                                         <Setter Property="FontWeight" Value="Bold"/>
                                     </DataTrigger>
                                     <DataTrigger Binding="{Binding Necessary}" Value="N">
-                                        <Setter Property="Foreground" Value="#D9534F"/>
+                                        <Setter Property="Foreground" Value="{StaticResource DangerBrush}"/>
                                     </DataTrigger>
                                 </Style.Triggers>
                             </Style>
@@ -323,7 +257,7 @@
                                                Text="{Binding NecessaryDisplay}"
                                                FontSize="11"
                                                Margin="8,0,0,0"
-                                               Foreground="#888888"/>
+                                               Foreground="{StaticResource TextSecondaryBrush}"/>
                                 </Grid>
                             </DataTemplate>
                         </ListBox.ItemTemplate>
@@ -331,8 +265,8 @@
 
                     <!-- 复制按钮 -->
                     <Border Grid.Row="3"
-                            Background="#F5F5F5"
-                            BorderBrush="#DDDDDD"
+                            Background="{StaticResource SecondaryBgBrush}"
+                            BorderBrush="{StaticResource CardBorderBrush}"
                             BorderThickness="0,1,0,0"
                             Padding="10,8">
                         <Button Content="复制到新流程"

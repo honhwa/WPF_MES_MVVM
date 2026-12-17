@@ -97,7 +97,7 @@ public class XxxModule : IModule
 1. **叶子标题要唯一**：主程序按标题缓存已打开的页面和页签，不同路径下同名叶子会共用缓存。
 2. **CreateView 返回新实例**：宿主会缓存结果，不要返回单例或共享控件。
 3. **不要在构造函数里做耗时/阻塞操作**：插件在登录后的 UI 线程上实例化，卡顿会直接影响界面。
-4. **依赖处理**：每个插件使用独立 `AssemblyLoadContext`，依赖依次从 `Features/` 顶层和 `Features/<插件短名>/` 子目录解析；宿主已加载的同名程序集（`WPF_MES.Contracts.dll`、`WPF_MES.Shared.dll` 等）优先使用宿主版本，避免类型身份冲突。不要把宿主程序集复制进插件目录。
+4. **依赖处理**：每个插件使用独立 `AssemblyLoadContext`，宿主已加载的同名程序集优先复用。依赖解析顺序为：`SharedRuntime/`、插件私有目录 `Features/<插件短名>/`、插件根目录。`WPF_MES.Contracts.dll`、`WPF_MES.Shared.dll` 由宿主提供，不要复制进插件目录；多个模块/插件共用且版本一致的第三方库放 `SharedRuntime/`，插件专用库放自己的 `Features/<插件短名>/`。
 5. **不要提交账号密码**：登录凭据、数据库密码不要写进 DLL 或随插件提交的配置文件。
 6. **DLL 属于运行产物**：`Features/`、`Modules/` 下的 DLL/PDB 不提交 Git，由构建或部署流程提供。
 7. **加载失败不中断主程序**：单个 DLL 加载异常只写日志并跳过，其他插件照常加载。
