@@ -176,7 +176,7 @@
 
             <TextBlock Grid.Row="0" Text="备注说明"
                        Margin="0,0,0,4"/>
-            <TextBox Grid.Row="1"
+            <TextBox Style="{StaticResource ThemeTextArea}" Grid.Row="1"
                      x:Name="txtRemark"
                      VerticalScrollBarVisibility="Auto"
                      AcceptsReturn="True"

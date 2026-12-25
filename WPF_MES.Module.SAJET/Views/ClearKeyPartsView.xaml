@@ -306,9 +306,15 @@
                         <DataGrid.Columns>
                             <DataGridTextColumn Header="工单" Binding="{Binding WorkOrder}"   Width="*"/>
                             <DataGridTextColumn Header="工序" Binding="{Binding ProcessName}" Width="*"/>
-                            <DataGridCheckBoxColumn Header="选择"
-                                                    Binding="{Binding IsChecked, Mode=TwoWay}"
-                                                    Width="80"/>
+                            <DataGridTemplateColumn Header="选择" Width="80">
+                                <DataGridTemplateColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <CheckBox IsChecked="{Binding IsChecked, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                                  HorizontalAlignment="Center"
+                                                  VerticalAlignment="Center"/>
+                                    </DataTemplate>
+                                </DataGridTemplateColumn.CellTemplate>
+                            </DataGridTemplateColumn>
                         </DataGrid.Columns>
                     </DataGrid>
                 </Grid>

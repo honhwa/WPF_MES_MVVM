@@ -5,26 +5,26 @@
              FontSize="13">
 
     <UserControl.Resources><ResourceDictionary>
-<ResourceDictionary.MergedDictionaries>
-<ResourceDictionary Source="pack://application:,,,/WPF_MES.Shared;component/Themes/SharedStyles.xaml"/>
-</ResourceDictionary.MergedDictionaries>
-<BooleanToVisibilityConverter x:Key="BoolToVisibilityConverter"/>
-        <!-- 表单里 Label 统一样式 -->
-        <Style x:Key="FormLabelStyle" TargetType="TextBlock">
-            <Setter Property="VerticalAlignment" Value="Center"/>
-            <Setter Property="Margin" Value="0,0,6,0"/>
-            <Setter Property="Width" Value="50"/>
-            <Setter Property="HorizontalAlignment" Value="Left"/>
-        </Style>
+        <ResourceDictionary.MergedDictionaries>
+            <ResourceDictionary Source="pack://application:,,,/WPF_MES.Shared;component/Themes/SharedStyles.xaml"/>
+        </ResourceDictionary.MergedDictionaries>
+        <BooleanToVisibilityConverter x:Key="BoolToVisibilityConverter"/>
+            <!-- 表单里 Label 统一样式 -->
+            <Style x:Key="FormLabelStyle" TargetType="TextBlock">
+                <Setter Property="VerticalAlignment" Value="Center"/>
+                <Setter Property="Margin" Value="0,0,6,0"/>
+                <Setter Property="Width" Value="50"/>
+                <Setter Property="HorizontalAlignment" Value="Left"/>
+            </Style>
 
-        <Style x:Key="FormTextBoxStyle" TargetType="TextBox">
-            <Setter Property="Height" Value="26"/>
-            <Setter Property="VerticalContentAlignment" Value="Center"/>
-            <Setter Property="Padding" Value="6,0"/>
-            <Setter Property="IsReadOnly" Value="True"/>
-            <Setter Property="Background" Value="{StaticResource SecondaryBgBrush}"/>
-        </Style>
-</ResourceDictionary></UserControl.Resources>
+            <Style x:Key="FormTextBoxStyle" TargetType="TextBox">
+                <Setter Property="Height" Value="26"/>
+                <Setter Property="VerticalContentAlignment" Value="Center"/>
+                <Setter Property="Padding" Value="6,0"/>
+                <Setter Property="IsReadOnly" Value="True"/>
+                <Setter Property="Background" Value="{StaticResource SecondaryBgBrush}"/>
+            </Style>
+    </ResourceDictionary></UserControl.Resources>
 
     <Grid>
         <Grid.RowDefinitions>
@@ -162,9 +162,10 @@
                                 Command="{Binding LoadSitesCommand}"/>
 
                         <TextBlock Text="上料时间：" VerticalAlignment="Center" Margin="0,0,4,0"/>
-                        <DatePicker Width="130" Height="26" Margin="0,0,4,0"
+                        <DatePicker Style="{StaticResource ThemeDatePicker}" Width="130" Height="26" Margin="0,0,4,0"
                                     SelectedDate="{Binding InputDate}"/>
                         <TextBox Width="70" Height="26"
+                                 Style="{StaticResource ThemeTimeTextBox}"
                                  VerticalContentAlignment="Center"
                                  Padding="6,0"
                                  Margin="0,0,12,0"

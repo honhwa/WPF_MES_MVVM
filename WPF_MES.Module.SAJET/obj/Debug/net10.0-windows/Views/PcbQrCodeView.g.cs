@@ -59,7 +59,7 @@ namespace WPF_MES.Module.SAJET.Views {
                 return;
             }
             _contentLoaded = true;
-            System.Uri resourceLocater = new System.Uri("/WPF_MES.Module.SAJET;V26.12.17.1644;component/views/pcbqrcodeview.xaml", System.UriKind.Relative);
+            System.Uri resourceLocater = new System.Uri("/WPF_MES.Module.SAJET;V26.12.20.1127;component/views/pcbqrcodeview.xaml", System.UriKind.Relative);
             
             #line 1 "..\..\..\..\Views\PcbQrCodeView.xaml"
             System.Windows.Application.LoadComponent(this, resourceLocater);

@@ -5,13 +5,10 @@
              FontSize="13">
 
     <UserControl.Resources><ResourceDictionary>
-<ResourceDictionary.MergedDictionaries>
-<ResourceDictionary Source="pack://application:,,,/WPF_MES.Shared;component/Themes/SharedStyles.xaml"/>
-</ResourceDictionary.MergedDictionaries>
-<!-- 主按钮 -->
-        <!-- 次要按钮 -->
-        <!-- 表格样式 -->
-</ResourceDictionary></UserControl.Resources>
+        <ResourceDictionary.MergedDictionaries>
+            <ResourceDictionary Source="pack://application:,,,/WPF_MES.Shared;component/Themes/SharedStyles.xaml"/>
+        </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary></UserControl.Resources>
 
     <Grid>
         <Grid.RowDefinitions>
@@ -79,14 +76,14 @@
                     </Grid>
 
                     <!-- 流程列表 -->
-                    <ListBox Grid.Row="2"
+                    <ListBox Style="{StaticResource ThemeListBox}" Grid.Row="2"
                              x:Name="lstRoutes"
                              ItemsSource="{Binding FilteredRoutes}"
                              SelectedItem="{Binding SelectedRoute}"
                              BorderThickness="0"
                              FontSize="13">
                         <ListBox.ItemContainerStyle>
-                            <Style TargetType="ListBoxItem">
+                            <Style TargetType="ListBoxItem" BasedOn="{StaticResource ThemeListBoxItem}">
                                 <Setter Property="Padding" Value="10,6"/>
                                 <Setter Property="Cursor" Value="Hand"/>
                             </Style>
@@ -225,13 +222,13 @@
                     </Border>
 
                     <!-- 步骤列表 -->
-                    <ListBox Grid.Row="2"
+                    <ListBox Style="{StaticResource ThemeListBox}" Grid.Row="2"
                              ItemsSource="{Binding RouteSteps}"
                              BorderThickness="0"
                              FontSize="13"
                              Padding="4">
                         <ListBox.ItemContainerStyle>
-                            <Style TargetType="ListBoxItem">
+                            <Style TargetType="ListBoxItem" BasedOn="{StaticResource ThemeListBoxItem}">
                                 <Setter Property="Padding" Value="10,6"/>
                                 <Style.Triggers>
                                     <DataTrigger Binding="{Binding Necessary}" Value="Y">

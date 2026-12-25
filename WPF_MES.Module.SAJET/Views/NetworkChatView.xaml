@@ -67,13 +67,13 @@
         </Border>
 
         <!-- ===== 聊天记录 ===== -->
-        <ListBox Grid.Row="2"
+        <ListBox Style="{StaticResource ThemeListBox}" Grid.Row="2"
                  ItemsSource="{Binding ChatLogs}"
                  Background="{StaticResource CardBackgroundBrush}"
                  BorderThickness="0"
                  ScrollViewer.HorizontalScrollBarVisibility="Disabled">
             <ListBox.ItemContainerStyle>
-                <Style TargetType="ListBoxItem">
+                <Style TargetType="ListBoxItem" BasedOn="{StaticResource ThemeListBoxItem}">
                     <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
                     <Setter Property="Padding" Value="0"/>
                 </Style>

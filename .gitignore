@@ -21,6 +21,7 @@ TestResults/
 .vs/
 .vscode/
 release/
+release_fixed/
 *.suo
 *.user
 *.userosscache

@@ -224,7 +224,7 @@
                             </Grid>
                         </Border>
 
-                        <TextBox x:Name="txtLog"
+                        <TextBox Style="{StaticResource ThemeTextArea}" x:Name="txtLog"
                              Grid.Row="1"
                              Text="{Binding LogText}"
                              IsReadOnly="True"

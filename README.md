@@ -121,7 +121,7 @@ WPF_MES.Contracts.dll
 WPF_MES.Shared.dll
 SharedRuntime\   多个模块/插件共用的第三方 DLL（目前含 Oracle 驱动）
 Modules\         完整模块 DLL
-Features\        功能插件清单 DLL 与其私有依赖子目录（CodeMaker、看板管理等）
+Features\        功能插件清单 DLL 与其私有依赖子目录（CodeMaker、看板管理、文本转换等）
 config\          配置文件
 Logs\            运行日志
 ```

@@ -5,11 +5,10 @@
              FontSize="13">
 
     <UserControl.Resources><ResourceDictionary>
-<ResourceDictionary.MergedDictionaries>
-<ResourceDictionary Source="pack://application:,,,/WPF_MES.Shared;component/Themes/SharedStyles.xaml"/>
-</ResourceDictionary.MergedDictionaries>
-
-</ResourceDictionary></UserControl.Resources>
+        <ResourceDictionary.MergedDictionaries>
+            <ResourceDictionary Source="pack://application:,,,/WPF_MES.Shared;component/Themes/SharedStyles.xaml"/>
+        </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary></UserControl.Resources>
 
     <Grid>
         <Grid.RowDefinitions>
@@ -92,13 +91,13 @@
 
                         <!-- 起始时间 -->
                         <TextBlock Text="起始时间" Margin="0,0,0,4"/>
-                        <DatePicker SelectedDate="{Binding StartTime}"
+                        <DatePicker Style="{StaticResource ThemeDatePicker}" SelectedDate="{Binding StartTime}"
                                     Height="30"
                                     Margin="0,0,0,12"/>
 
                         <!-- 结束时间 -->
                         <TextBlock Text="结束时间" Margin="0,0,0,4"/>
-                        <DatePicker SelectedDate="{Binding EndTime}"
+                        <DatePicker Style="{StaticResource ThemeDatePicker}" SelectedDate="{Binding EndTime}"
                                     Height="30"
                                     Margin="0,0,0,16"/>
 

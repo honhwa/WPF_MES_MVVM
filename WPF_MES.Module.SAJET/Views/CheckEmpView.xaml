@@ -5,13 +5,10 @@
              FontSize="13">
 
     <UserControl.Resources><ResourceDictionary>
-<ResourceDictionary.MergedDictionaries>
-<ResourceDictionary Source="pack://application:,,,/WPF_MES.Shared;component/Themes/SharedStyles.xaml"/>
-</ResourceDictionary.MergedDictionaries>
-<!-- 主按钮 -->
-        <!-- 次要按钮 -->
-        <!-- 表格样式 -->
-</ResourceDictionary></UserControl.Resources>
+        <ResourceDictionary.MergedDictionaries>
+            <ResourceDictionary Source="pack://application:,,,/WPF_MES.Shared;component/Themes/SharedStyles.xaml"/>
+        </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary></UserControl.Resources>
 
     <Grid>
         <Grid.RowDefinitions>
@@ -208,9 +205,15 @@
                                                         Binding="{Binding RoleDesc}"
                                                         Width="*"
                                                         IsReadOnly="True"/>
-                                    <DataGridCheckBoxColumn Header="选择"
-                                                            Binding="{Binding IsChecked, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                                                            Width="60"/>
+                                    <DataGridTemplateColumn Header="选择" Width="60">
+                                        <DataGridTemplateColumn.CellTemplate>
+                                            <DataTemplate>
+                                                <CheckBox IsChecked="{Binding IsChecked, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                                          HorizontalAlignment="Center"
+                                                          VerticalAlignment="Center"/>
+                                            </DataTemplate>
+                                        </DataGridTemplateColumn.CellTemplate>
+                                    </DataGridTemplateColumn>
                                 </DataGrid.Columns>
                             </DataGrid>
                         </Grid>
@@ -296,7 +299,7 @@
                                           IsChecked="{Binding IsQuit}"
                                           VerticalAlignment="Center"
                                           Margin="0,0,8,0"/>
-                                <DatePicker Grid.Column="2"
+                                <DatePicker Style="{StaticResource ThemeDatePicker}" Grid.Column="2"
                                             SelectedDate="{Binding QuitDate}"
                                             IsEnabled="{Binding IsQuit}"
                                             Height="28"/>
@@ -311,7 +314,7 @@
                                 <TextBlock Grid.Column="0" Text="备注"
                                            VerticalAlignment="Top"
                                            Margin="0,8,0,0"/>
-                                <TextBox Grid.Column="1"
+                                <TextBox Style="{StaticResource ThemeTextArea}" Grid.Column="1"
                                          Text="{Binding EditDesc, UpdateSourceTrigger=PropertyChanged}"
                                          Height="70"
                                          TextWrapping="Wrap"

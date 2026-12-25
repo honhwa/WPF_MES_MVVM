@@ -26,7 +26,7 @@
                 <RowDefinition Height="Auto" />
             </Grid.RowDefinitions>
 
-            <TextBox x:Name="TxtContent"
+            <TextBox Style="{StaticResource ThemeTextArea}" x:Name="TxtContent"
                      Grid.Row="0"
                      IsReadOnly="True"
                      TextWrapping="Wrap"

@@ -5,13 +5,10 @@
              FontSize="13">
 
     <UserControl.Resources><ResourceDictionary>
-<ResourceDictionary.MergedDictionaries>
-<ResourceDictionary Source="pack://application:,,,/WPF_MES.Shared;component/Themes/SharedStyles.xaml"/>
-</ResourceDictionary.MergedDictionaries>
-<!-- 主按钮 -->
-        <!-- 次要按钮 -->
-        <!-- 表格样式 -->
-</ResourceDictionary></UserControl.Resources>
+        <ResourceDictionary.MergedDictionaries>
+            <ResourceDictionary Source="pack://application:,,,/WPF_MES.Shared;component/Themes/SharedStyles.xaml"/>
+        </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary></UserControl.Resources>
 
     <Grid>
         <Grid.RowDefinitions>
@@ -70,13 +67,13 @@
                              Padding="6,0"
                              ToolTip="输入流程名模糊查询"/>
 
-                    <ListBox Grid.Row="2"
+                    <ListBox Style="{StaticResource ThemeListBox}" Grid.Row="2"
                              ItemsSource="{Binding FilteredRoutes}"
                              SelectedItem="{Binding SelectedRoute}"
                              BorderThickness="0"
                              FontSize="13">
                         <ListBox.ItemContainerStyle>
-                            <Style TargetType="ListBoxItem">
+                            <Style TargetType="ListBoxItem" BasedOn="{StaticResource ThemeListBoxItem}">
                                 <Setter Property="Padding" Value="10,6"/>
                                 <Setter Property="Cursor" Value="Hand"/>
                             </Style>
@@ -148,9 +145,15 @@
                               BorderThickness="0"
                               IsReadOnly="False">
                             <DataGrid.Columns>
-                                <DataGridCheckBoxColumn Header="选"
-                                            Binding="{Binding IsChecked, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                                            Width="45"/>
+                                <DataGridTemplateColumn Header="选" Width="45">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <CheckBox IsChecked="{Binding IsChecked, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                                                      HorizontalAlignment="Center"
+                                                      VerticalAlignment="Center"/>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
                                 <DataGridTextColumn Header="ID"
                                         Binding="{Binding RouteId}"
                                         Width="60"
@@ -252,13 +255,13 @@
                                FontSize="11"/>
 
                     <!-- 步骤列表 -->
-                    <ListBox Grid.Row="2"
+                    <ListBox Style="{StaticResource ThemeListBox}" Grid.Row="2"
                              ItemsSource="{Binding OldSteps}"
                              BorderThickness="0"
                              FontSize="13"
                              Padding="4">
                         <ListBox.ItemContainerStyle>
-                            <Style TargetType="ListBoxItem">
+                            <Style TargetType="ListBoxItem" BasedOn="{StaticResource ThemeListBoxItem}">
                                 <Setter Property="Padding" Value="8,5"/>
                                 <Style.Triggers>
                                     <DataTrigger Binding="{Binding Necessary}" Value="Y">
@@ -332,13 +335,13 @@
                          Cursor="IBeam"
                          VerticalScrollBarVisibility="Auto"/>
 
-                    <ListBox Grid.Row="2"
+                    <ListBox Style="{StaticResource ThemeListBox}" Grid.Row="2"
                              ItemsSource="{Binding NewSteps}"
                              BorderThickness="0"
                              FontSize="13"
                              Padding="4">
                         <ListBox.ItemContainerStyle>
-                            <Style TargetType="ListBoxItem">
+                            <Style TargetType="ListBoxItem" BasedOn="{StaticResource ThemeListBoxItem}">
                                 <Setter Property="Padding" Value="8,5"/>
                                 <Style.Triggers>
                                     <DataTrigger Binding="{Binding Necessary}" Value="Y">

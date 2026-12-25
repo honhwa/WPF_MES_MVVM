@@ -6,11 +6,10 @@
              FontSize="13">
 
     <UserControl.Resources><ResourceDictionary>
-<ResourceDictionary.MergedDictionaries>
-<ResourceDictionary Source="pack://application:,,,/WPF_MES.Shared;component/Themes/SharedStyles.xaml"/>
-</ResourceDictionary.MergedDictionaries>
-
-</ResourceDictionary></UserControl.Resources>
+        <ResourceDictionary.MergedDictionaries>
+            <ResourceDictionary Source="pack://application:,,,/WPF_MES.Shared;component/Themes/SharedStyles.xaml"/>
+        </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary></UserControl.Resources>
 
     <Grid>
         <Grid.RowDefinitions>
@@ -55,7 +54,7 @@
                                    Foreground="{StaticResource PrimaryBrush}"/>
                     </Border>
 
-                    <TreeView x:Name="treeServers"
+                    <TreeView Style="{StaticResource ThemeTreeView}" x:Name="treeServers"
                           Grid.Row="1"
                           ItemsSource="{Binding TreeNodes}"
                           BorderThickness="0"
@@ -68,7 +67,7 @@
                             </HierarchicalDataTemplate>
                         </TreeView.Resources>
                         <TreeView.ItemContainerStyle>
-                            <Style TargetType="TreeViewItem">
+                            <Style TargetType="TreeViewItem" BasedOn="{StaticResource ThemeTreeViewItem}">
                                 <Setter Property="IsExpanded" Value="{Binding IsExpanded, Mode=TwoWay}"/>
                                 <Setter Property="Padding" Value="2"/>
                                 <!-- 关键：用 EventSetter 挂 Expanded 事件 -->

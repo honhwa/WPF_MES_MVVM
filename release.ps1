@@ -177,6 +177,9 @@ else {
             Copy-FilesToStage $td 'SharedRuntime' @('Oracle.ManagedDataAccess.dll', 'System.DirectoryServices.Protocols.dll')
         }
         'KanbanManager.Core' { Copy-FilesToStage $td 'Features\KanbanManager' @('KanbanManager.Core.dll', 'KanbanManager.Core.pdb') }
+        'TextConverter.Feature' {
+            Copy-FilesToStage $td 'Features' @('WPF_MES.Feature.TextConverter.dll', 'WPF_MES.Feature.TextConverter.pdb')
+        }
         default { Copy-FilesToStage $td '.' @('*.dll', '*.pdb') }
     }
 

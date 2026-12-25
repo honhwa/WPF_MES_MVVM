@@ -89,3 +89,5 @@ E:\Git\WPF_MES\.verify-build\WPF_MES_MVVM.exe
 E:\Git\WPF_MES\.verify-build\WPF_MES.Module.SAJET.deps.json
 E:\Git\WPF_MES\.verify-build\WPF_MES.Module.SAJET.dll
 E:\Git\WPF_MES\.verify-build\WPF_MES.Module.SAJET.pdb
+E:\Git\WPF_MES\WPF_MES.Module.SAJET\obj\Debug\net10.0-windows\Views\ProcedureTestView.baml
+E:\Git\WPF_MES\WPF_MES.Module.SAJET\obj\Debug\net10.0-windows\Views\ProcedureTestView.g.cs

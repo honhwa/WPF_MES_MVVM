@@ -5,11 +5,11 @@
              FontSize="13">
 
     <UserControl.Resources><ResourceDictionary>
-<ResourceDictionary.MergedDictionaries>
-<ResourceDictionary Source="pack://application:,,,/WPF_MES.Shared;component/Themes/SharedStyles.xaml"/>
-</ResourceDictionary.MergedDictionaries>
-<BooleanToVisibilityConverter x:Key="BoolToVisibility"/>
-</ResourceDictionary></UserControl.Resources>
+        <ResourceDictionary.MergedDictionaries>
+            <ResourceDictionary Source="pack://application:,,,/WPF_MES.Shared;component/Themes/SharedStyles.xaml"/>
+        </ResourceDictionary.MergedDictionaries>
+        <BooleanToVisibilityConverter x:Key="BoolToVisibility"/>
+    </ResourceDictionary></UserControl.Resources>
 
     <Grid>
         <Grid.RowDefinitions>
@@ -109,13 +109,13 @@
 
                     <StackPanel Grid.Row="1" Margin="8,8,8,0">
                         <TextBlock Text="描述" FontWeight="Bold" Margin="0,0,0,4"/>
-                        <TextBox Text="{Binding EditDescription, UpdateSourceTrigger=PropertyChanged}"
+                        <TextBox Style="{StaticResource ThemeTextArea}" Text="{Binding EditDescription, UpdateSourceTrigger=PropertyChanged}"
                                  Height="60" TextWrapping="Wrap" AcceptsReturn="True"
                                  VerticalScrollBarVisibility="Auto" Padding="6"
                                  Margin="0,0,0,8"/>
 
                         <TextBlock Text="SQL 语句" FontWeight="Bold" Margin="0,0,0,4"/>
-                        <TextBox Text="{Binding EditSql, UpdateSourceTrigger=PropertyChanged}"
+                        <TextBox Style="{StaticResource ThemeTextArea}" Text="{Binding EditSql, UpdateSourceTrigger=PropertyChanged}"
                                  Height="140" TextWrapping="Wrap" AcceptsReturn="True"
                                  VerticalScrollBarVisibility="Auto"
                                  FontFamily="Consolas" FontSize="12"

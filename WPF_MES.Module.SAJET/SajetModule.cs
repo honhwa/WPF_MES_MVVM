@@ -199,6 +199,11 @@ public class SajetModule : IModule
                     },
                     new ModuleMenuNode
                     {
+                        Title = "存储过程测试",
+                        ViewFactory = () => new ProcedureTestView(),
+                    },
+                    new ModuleMenuNode
+                    {
                         Title = "SQL封装",
                         ViewFactory = () => new QueryFormView(),
                     }

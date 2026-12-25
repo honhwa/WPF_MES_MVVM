@@ -111,7 +111,7 @@
                                 Style="{StaticResource SmallButtonStyle}"/>
                     </StackPanel>
 
-                    <TreeView Grid.Row="2"
+                    <TreeView Style="{StaticResource ThemeTreeView}" Grid.Row="2"
                               x:Name="tree"
                               ItemsSource="{Binding RootNodes}"
                               Background="Transparent"
@@ -119,7 +119,7 @@
                               Margin="6,0,6,6"
                               SelectedItemChanged="Tree_SelectedItemChanged">
                         <TreeView.ItemContainerStyle>
-                            <Style TargetType="TreeViewItem">
+                            <Style TargetType="TreeViewItem" BasedOn="{StaticResource ThemeTreeViewItem}">
                                 <Setter Property="IsExpanded" Value="{Binding IsExpanded, Mode=TwoWay}"/>
                                 <Setter Property="IsSelected" Value="{Binding IsSelected, Mode=TwoWay}"/>
                             </Style>
@@ -176,7 +176,7 @@
                                      Margin="0,0,0,12"/>
 
                             <TextBlock Text="文字内容" Style="{StaticResource Lbl}"/>
-                            <TextBox Height="140"
+                            <TextBox Style="{StaticResource ThemeTextArea}" Height="140"
                                      AcceptsReturn="True"
                                      TextWrapping="Wrap"
                                      VerticalScrollBarVisibility="Auto"

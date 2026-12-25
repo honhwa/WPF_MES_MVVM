@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("WPF_MES.Shared")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+eb3b27e0e92bd377dee3bdb9106413c10a327af6")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+daf4fee5ebc6a8ac36421009f501aaf98cdacf7f")]
 [assembly: System.Reflection.AssemblyProductAttribute("WPF_MES.Shared")]
 [assembly: System.Reflection.AssemblyTitleAttribute("WPF_MES.Shared")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

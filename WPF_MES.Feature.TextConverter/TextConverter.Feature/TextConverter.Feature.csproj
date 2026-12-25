@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>WPF_MES.Feature.TextConverter</AssemblyName>
+    <RootNamespace>TextConverter.Feature</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\WPF_MES.Contracts\WPF_MES.Contracts.csproj" />
+    <ProjectReference Include="..\..\WPF_MES.Shared\WPF_MES.Shared.csproj" />
+  </ItemGroup>
+
+  <!-- 插件清单 DLL 放 Features 顶层；本插件没有私有依赖 -->
+  <Target Name="CopyToHostFeatures" AfterTargets="Build">
+    <PropertyGroup>
+      <HostFeaturesDir>$(MSBuildThisFileDirectory)..\..\WPF_MES_MVVM\bin\$(Configuration)\$(TargetFramework)\Features\</HostFeaturesDir>
+    </PropertyGroup>
+
+    <MakeDir Directories="$(HostFeaturesDir)" />
+
+    <ItemGroup>
+      <FeatureSelf Include="$(TargetDir)$(AssemblyName).dll" />
+      <FeatureSelf Include="$(TargetDir)$(AssemblyName).pdb" />
+    </ItemGroup>
+
+    <Copy SourceFiles="@(FeatureSelf)"
+          DestinationFolder="$(HostFeaturesDir)"
+          SkipUnchangedFiles="true"
+          ContinueOnError="WarnAndContinue" />
+  </Target>
+
+</Project>

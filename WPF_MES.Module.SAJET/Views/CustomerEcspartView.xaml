@@ -5,13 +5,10 @@
              FontSize="13">
 
     <UserControl.Resources><ResourceDictionary>
-<ResourceDictionary.MergedDictionaries>
-<ResourceDictionary Source="pack://application:,,,/WPF_MES.Shared;component/Themes/SharedStyles.xaml"/>
-</ResourceDictionary.MergedDictionaries>
-<!-- 主按钮 -->
-        <!-- 危险按钮 -->
-        <!-- 表格样式 -->
-</ResourceDictionary></UserControl.Resources>
+        <ResourceDictionary.MergedDictionaries>
+            <ResourceDictionary Source="pack://application:,,,/WPF_MES.Shared;component/Themes/SharedStyles.xaml"/>
+        </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary></UserControl.Resources>
 
     <Grid>
         <Grid.RowDefinitions>
@@ -85,7 +82,7 @@
                                   VerticalAlignment="Center"
                                   Margin="0,0,8,0"
                                   ToolTip="勾选后启用时间过滤"/>
-                        <DatePicker Grid.Column="1"
+                        <DatePicker Style="{StaticResource ThemeDatePicker}" Grid.Column="1"
                                     SelectedDate="{Binding FilterTime}"
                                     IsEnabled="{Binding UseTime}"
                                     Height="30"/>

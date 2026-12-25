@@ -1,4 +1,4 @@
-<UserControl x:Class="KanbanManager.Feature.Views.KanbanManagerView"
+﻿<UserControl x:Class="KanbanManager.Feature.Views.KanbanManagerView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              FontFamily="Microsoft YaHei"
@@ -189,7 +189,7 @@
                         </Grid.ColumnDefinitions>
 
                         <TextBlock Grid.Row="0" Grid.Column="0" Text="定义库连接串" Style="{StaticResource CaptionLabel}" VerticalAlignment="Top"/>
-                        <TextBox Grid.Row="0" Grid.Column="1"
+                        <TextBox Style="{StaticResource ThemeTextArea}" Grid.Row="0" Grid.Column="1"
                                  Text="{Binding ConnectionString, UpdateSourceTrigger=PropertyChanged}"
                                  Height="80"
                                  AcceptsReturn="True"

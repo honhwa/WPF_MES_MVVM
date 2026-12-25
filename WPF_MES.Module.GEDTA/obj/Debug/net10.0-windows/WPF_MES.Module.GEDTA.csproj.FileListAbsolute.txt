@@ -16,12 +16,10 @@ E:\Git\WPF_MES\WPF_MES.Module.GEDTA\bin\Debug\net10.0-windows\WPF_MES.Contracts.
 E:\Git\WPF_MES\WPF_MES.Module.GEDTA\bin\Debug\net10.0-windows\WPF_MES.Shared.pdb
 E:\Git\WPF_MES\WPF_MES.Module.GEDTA\obj\Debug\net10.0-windows\WPF_MES.Module.GEDTA.csproj.AssemblyReference.cache
 E:\Git\WPF_MES\WPF_MES.Module.GEDTA\obj\Debug\net10.0-windows\WPF_MES.Module.GEDTA.sourcelink.json
-E:\Git\WPF_MES\WPF_MES.Module.GEDTA\bin\Debug\net10.0-windows\CommunityToolkit.Mvvm.dll
-E:\Git\WPF_MES\WPF_MES.Module.GEDTA\bin\Debug\net10.0-windows\Oracle.ManagedDataAccess.dll
-E:\Git\WPF_MES\WPF_MES.Module.GEDTA\bin\Debug\net10.0-windows\System.DirectoryServices.Protocols.dll
-E:\Git\WPF_MES\WPF_MES.Module.GEDTA\bin\Debug\net10.0-windows\runtimes\linux\lib\net8.0\System.DirectoryServices.Protocols.dll
-E:\Git\WPF_MES\WPF_MES.Module.GEDTA\bin\Debug\net10.0-windows\runtimes\osx\lib\net8.0\System.DirectoryServices.Protocols.dll
-E:\Git\WPF_MES\WPF_MES.Module.GEDTA\bin\Debug\net10.0-windows\runtimes\win\lib\net8.0\System.DirectoryServices.Protocols.dll
 E:\Git\WPF_MES\.verify-build\WPF_MES.Module.GEDTA.deps.json
 E:\Git\WPF_MES\.verify-build\WPF_MES.Module.GEDTA.dll
 E:\Git\WPF_MES\.verify-build\WPF_MES.Module.GEDTA.pdb
+E:\Git\WPF_MES\WPF_MES.Module.GEDTA\obj\Debug\net10.0-windows\Views\TemplateView.baml
+E:\Git\WPF_MES\WPF_MES.Module.GEDTA\obj\Debug\net10.0-windows\Views\TemplateView.g.cs
+E:\Git\WPF_MES\WPF_MES.Module.GEDTA\obj\Debug\net10.0-windows\WPF_MES.Module.GEDTA_MarkupCompile.cache
+E:\Git\WPF_MES\WPF_MES.Module.GEDTA\obj\Debug\net10.0-windows\WPF_MES.Module.GEDTA.g.resources
